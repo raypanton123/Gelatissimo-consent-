@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gelatissimo – Ad Appearance Consent</title>
 <style>
   :root{
@@ -32,12 +31,15 @@
   ul.plain li:before{content:"✓";position:absolute;left:4px;top:9px;color:var(--pist-d);font-weight:800}
   label.f{display:block;font-weight:600;margin:16px 0 6px;font-size:16px}
   label.f small{font-weight:400;color:var(--muted)}
-  input[type=text],input[type=email],input[type=tel]{width:100%;font-size:20px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fffdfb;outline:none}
+  input[type=text],input[type=email],input[type=tel]{width:100%;font-size:20px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fffdfb;outline:none;color:var(--ink)}
   input:focus{border-color:var(--pink)}
   input.bad{border-color:var(--err)}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .opt{border:2px solid var(--line);border-radius:14px;padding:16px;text-align:center;font-weight:700;cursor:pointer;background:#fffdfb;user-select:none;font-size:18px}
+  .opt{border:2px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;font-weight:700;cursor:pointer;background:#fffdfb;user-select:none;font-size:18px}
+  .opt small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
   .opt.sel{border-color:var(--pink);background:#fff0f5;color:var(--pink-d)}
+  .sub{margin-top:6px;padding:14px;border-radius:14px;background:#faf5f0}
+  .sub label.f:first-child{margin-top:0}
   .toggles .t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
   .toggles .t:last-child{border-bottom:0}
   .sw{width:54px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none;transition:.2s}
@@ -49,7 +51,7 @@
   .sigbox canvas{width:100%;height:100%;display:block;border-radius:12px}
   .sigbox .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbb7ad;pointer-events:none;font-size:20px}
   .sigbox .line{position:absolute;left:24px;right:24px;bottom:44px;border-bottom:1px solid #e3d2c8;pointer-events:none}
-  .linkbtn{background:none;border:0;color:var(--pink-d);font-size:15px;font-weight:600;padding:6px 0;cursor:pointer}
+  .linkbtn{background:none;border:0;color:var(--pink-d);font-size:15px;font-weight:600;padding:6px 0;cursor:pointer;text-align:left}
   .agree{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#f7f2ec;margin-top:16px;cursor:pointer;user-select:none;font-size:16px}
   .box{width:28px;height:28px;border-radius:8px;border:2px solid #cdb9ae;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;font-weight:900;color:#fff}
   .agree.on .box{background:var(--pist-d);border-color:var(--pist-d)}
@@ -57,19 +59,24 @@
   .terms.open{max-height:600px;margin-top:8px}
   .photo{display:flex;align-items:center;gap:14px}
   .photo .thumb{width:72px;height:72px;border-radius:50%;background:#f3e9e2 center/cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px}
-  .btn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;cursor:pointer;margin-top:22px;background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-d)}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;cursor:pointer;margin-top:22px;background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-d);text-align:center;text-decoration:none}
   .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pink-d)}
   .btn.ghost{background:transparent;color:var(--muted);box-shadow:none;font-weight:600;font-size:17px;margin-top:8px;padding:12px}
   .btn.green{background:var(--pist-d);box-shadow:0 4px 0 #456d2b}
-  .btn[disabled]{opacity:.45}
+  .btn.outline{background:#fff;color:var(--pink-d);border:2px solid var(--pink);box-shadow:none;margin-top:12px;font-size:18px}
   .spacer{flex:1}
   .err{color:var(--err);font-size:15px;min-height:20px;margin-top:8px}
   .step{display:none;flex-direction:column;flex:1}
   .step.on{display:flex;animation:in .3s ease}
   @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .done{text-align:center;justify-content:center}
-  .done .big{font-size:84px}
+  .center{text-align:center;justify-content:center}
+  .big{font-size:84px;text-align:center}
   .foot{font-size:12px;color:#b9a69c;text-align:center;margin-top:14px}
+  .linkbox{font-size:12px;color:var(--muted);word-break:break-all;background:#f7f2ec;border-radius:10px;padding:10px;margin-top:14px;max-height:70px;overflow:hidden;text-align:left}
+  .summary{background:#faf5f0;border-radius:14px;padding:14px 16px;margin-bottom:6px;font-size:16px}
+  .summary div{padding:3px 0}
+  .summary b{display:inline-block;min-width:110px;color:var(--muted);font-weight:600}
+  .summary img{max-width:100%;height:90px;display:block;margin-top:6px;background:#fff;border-radius:8px}
   /* staff */
   #staff{position:fixed;inset:0;background:var(--cream);overflow:auto;display:none;z-index:10}
   #staff.on{display:block}
@@ -80,8 +87,9 @@
   th{background:#f7f2ec;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
   td img.s{height:40px;max-width:120px}
   td img.p{width:40px;height:40px;border-radius:50%;object-fit:cover}
-  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#eef6e7;color:var(--pist-d);margin:1px}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#eef6e7;color:var(--pist-d);margin:1px;white-space:nowrap}
   .pill.no{background:#fbeaea;color:var(--err)}
+  .pill.wait{background:#fff3d6;color:#9a6a00}
   @media print{
     #staff .row,#staff .noprint{display:none!important}
     #app{display:none}
@@ -93,7 +101,7 @@
 <div id="app" class="wrap">
   <header>
     <div class="brand" id="brandTap">GELATISSIMO <span>●</span></div>
-    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i></div>
   </header>
 
   <div class="card">
@@ -101,7 +109,7 @@
     <section class="step on" data-step="0">
       <div class="scoop">🍨</div>
       <h1>Hi! Can we feature you in our ad?</h1>
-      <p class="lead" id="introText">We're filming today and you might appear in the final cut. It takes about 30 seconds to say yes.</p>
+      <p class="lead">We're filming today and you might appear in the final cut. It takes about 30 seconds to say yes.</p>
       <ul class="plain">
         <li>Free, no catch. You can say no at any time</li>
         <li>Only used to promote Gelatissimo</li>
@@ -128,9 +136,20 @@
         <div class="opt" data-v="no">No</div>
       </div>
 
-      <div id="guardianWrap" style="display:none">
-        <label class="f" for="guardian">Parent or guardian's full name <small>(they'll sign on the next screen)</small></label>
-        <input id="guardian" type="text" autocapitalize="words" placeholder="Parent / guardian name">
+      <div id="minorWrap" style="display:none">
+        <label class="f">Under 18s need a parent or guardian's OK. How would you like to do it?</label>
+        <div class="seg" id="modeSeg">
+          <div class="opt" data-v="here">My parent is here<small>They'll sign now</small></div>
+          <div class="opt" data-v="email">Email my parent<small>They sign from their phone</small></div>
+        </div>
+        <div class="sub" id="guardianBox" style="display:none;margin-top:12px">
+          <label class="f" for="guardian">Parent or guardian's full name</label>
+          <input id="guardian" type="text" autocapitalize="words" placeholder="Parent / guardian name">
+          <div id="pEmailWrap" style="display:none">
+            <label class="f" for="pEmail">Parent or guardian's email</label>
+            <input id="pEmail" type="email" inputmode="email" autocomplete="off" placeholder="parent@email.com">
+          </div>
+        </div>
       </div>
 
       <label class="f">Photo for matching <small>(optional, helps us find you in the footage)</small></label>
@@ -151,24 +170,26 @@
     <!-- STEP 2: permissions + sign -->
     <section class="step" data-step="2">
       <h2>Where can we use it?</h2>
-      <p class="lead">All on by default. Switch off anything you'd rather not.</p>
+      <p class="lead" id="usesLead">All on by default. Switch off anything you'd rather not.</p>
 
       <div class="toggles" id="toggles"></div>
 
-      <label class="f" id="sigLabel">Sign with your finger</label>
-      <div class="sigbox" id="sigbox">
-        <canvas id="sig"></canvas>
-        <div class="line"></div>
-        <div class="hint" id="sigHint">✍️ Sign here</div>
-      </div>
-      <button class="linkbtn" id="clearSig">Clear signature</button>
+      <div id="signArea">
+        <label class="f" id="sigLabel">Sign with your finger</label>
+        <div class="sigbox">
+          <canvas id="sig"></canvas>
+          <div class="line"></div>
+          <div class="hint" id="sigHint">✍️ Sign here</div>
+        </div>
+        <button class="linkbtn" id="clearSig">Clear signature</button>
 
-      <div class="agree" id="agree">
-        <div class="box">✓</div>
-        <div>
-          <span id="agreeText">I agree to appear in Gelatissimo's advertising as selected above.</span>
-          <button class="linkbtn" id="termsToggle" style="display:block">Read the full terms</button>
-          <div class="terms" id="terms"></div>
+        <div class="agree" id="agree">
+          <div class="box">✓</div>
+          <div>
+            <span id="agreeText">I agree to appear in Gelatissimo's advertising as selected above.</span>
+            <button class="linkbtn termsToggle" style="display:block">Read the full terms</button>
+            <div class="terms"></div>
+          </div>
         </div>
       </div>
 
@@ -178,15 +199,88 @@
     </section>
 
     <!-- STEP 3: done -->
-    <section class="step done" data-step="3">
+    <section class="step center" data-step="3">
       <div class="big">🎉</div>
       <h1>Thank you, <span id="thanksName"></span>!</h1>
       <p class="lead">You're all set. Enjoy your gelato and keep an eye out for yourself in our ad.</p>
       <button class="btn" id="nextPerson">Next person</button>
-      <p class="foot" id="resetNote">Resetting in <b id="countdown">10</b>s</p>
+      <p class="foot">Resetting in <b id="countdown">10</b>s</p>
+    </section>
+
+    <!-- STEP 4: sent to parent -->
+    <section class="step center" data-step="4">
+      <div class="big">📧</div>
+      <h1>Almost done!</h1>
+      <p class="lead">Tap below to email <b id="sentParent"></b> a link. They can sign from their phone in 30 seconds.</p>
+      <a class="btn" id="mailParent" href="#">Email the link to <span id="sentParent2"></span></a>
+      <button class="btn outline" id="shareParent" style="display:none">Text it or share another way</button>
+      <button class="btn outline" id="copyParent">Copy the link</button>
+      <div class="linkbox" id="parentLinkBox"></div>
+      <button class="btn ghost" id="nextPerson2">Finished, next person →</button>
+    </section>
+
+    <!-- STEP 5: PARENT signs (opened from email link) -->
+    <section class="step" data-step="5">
+      <div class="scoop">🍨</div>
+      <h2>Hi <span id="pHello"></span>!</h2>
+      <p class="lead"><b id="pChild"></b> took part in filming for a Gelatissimo ad<span id="pDate"></span> and would like to appear in it. Because they're under 18, we need your OK.</p>
+
+      <label class="f" for="pName">Your full name</label>
+      <input id="pName" type="text" autocapitalize="words" placeholder="Parent / guardian name">
+
+      <label class="f">Where can we use it?</label>
+      <div class="toggles" id="pToggles"></div>
+
+      <label class="f">Sign with your finger</label>
+      <div class="sigbox">
+        <canvas id="pSig"></canvas>
+        <div class="line"></div>
+        <div class="hint" id="pSigHint">✍️ Sign here</div>
+      </div>
+      <button class="linkbtn" id="pClearSig">Clear signature</button>
+
+      <div class="agree" id="pAgree">
+        <div class="box">✓</div>
+        <div>
+          <span id="pAgreeText"></span>
+          <button class="linkbtn termsToggle" style="display:block">Read the full terms</button>
+          <div class="terms"></div>
+        </div>
+      </div>
+
+      <div class="err" id="errP"></div>
+      <button class="btn green" id="pSubmit">Approve ✓</button>
+      <button class="btn ghost" id="pDecline">I don't give permission</button>
+    </section>
+
+    <!-- STEP 6: parent — send back -->
+    <section class="step center" data-step="6">
+      <div class="big">📨</div>
+      <h1>One last tap</h1>
+      <p class="lead">Your email app will open with your approval ready. <b>Just press Send</b> and you're done.</p>
+      <a class="btn green" id="pSend" href="#">Send my approval</a>
+      <button class="btn outline" id="pShare" style="display:none">Share another way</button>
+      <p class="foot" id="pSendNote"></p>
+    </section>
+
+    <!-- STEP 7: parent declined / finished -->
+    <section class="step center" data-step="7">
+      <div class="big" id="pEndIcon">🙏</div>
+      <h1 id="pEndTitle">Thank you</h1>
+      <p class="lead" id="pEndText"></p>
+    </section>
+
+    <!-- STEP 8: STAFF receives an approval link -->
+    <section class="step" data-step="8">
+      <h2>Parent approval received ✅</h2>
+      <p class="lead">Save it to this device's records.</p>
+      <div class="summary" id="apSummary"></div>
+      <div class="err" id="errA"></div>
+      <button class="btn green" id="apSave">Save to records</button>
+      <button class="btn ghost" id="apSkip">Not now</button>
     </section>
   </div>
-  <p class="foot">Staff: tap the logo 5 times</p>
+  <p class="foot" id="staffHint">Staff: tap the logo 5 times</p>
 </div>
 
 <!-- STAFF PANEL -->
@@ -203,7 +297,7 @@
       <button class="btn ghost" style="border:2px solid var(--line)" id="printBtn">Print / Save as PDF</button>
     </div>
     <table>
-      <thead><tr><th>#</th><th>When</th><th>Name</th><th>Contact</th><th>18+</th><th>Guardian</th><th>Allowed uses</th><th>Photo</th><th>Signature</th></tr></thead>
+      <thead><tr><th>#</th><th>When</th><th>Name</th><th>Contact</th><th>18+</th><th>Status</th><th>Parent / guardian</th><th>Allowed uses</th><th>Photo</th><th>Signature</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <div class="row noprint" style="margin-top:30px">
@@ -217,6 +311,8 @@
 const CONFIG = {
   campaign: "Gelatissimo Summer Campaign",
   staffPin: "1234",               // change before the shoot!
+  teamEmail: "",                  // where parents' signed approvals are emailed back to
+  appUrl: "",                     // leave blank to use this page's own address
   autoResetSeconds: 10,
   uses: [
     {id:"tv",     label:"TV & online video ads",          hint:"Commercials, YouTube, streaming"},
@@ -230,43 +326,121 @@ const CONFIG = {
   I am not entitled to inspect or approve the final ads. My contact details will only be used to contact
   me about this campaign and will not be shared or published. I can withdraw consent for future uses by
   contacting Gelatissimo, though material already published or printed may not be recalled.
-  If I am under 18, my parent or guardian signs on my behalf.`
+  If I am under 18, my parent or guardian gives this permission on my behalf.`
 };
 /* =================================================== */
 
 const KEY = "gelatissimo_consents_v1";
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const state = { adult:null, photo:null, uses:{}, agreed:false, signed:false };
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const first = n => String(n||"").trim().split(/\s+/)[0];
+const appUrl = () => CONFIG.appUrl || (location.origin + location.pathname);
+const state = { adult:null, mode:null, photo:null, uses:{}, agreed:false };
 
-// ---------- setup ----------
-$("#terms").textContent = CONFIG.terms.replace(/\s+/g," ");
-const tg = $("#toggles");
-CONFIG.uses.forEach(u=>{
-  state.uses[u.id]=true;
-  const d=document.createElement("div");
-  d.className="t on"; d.dataset.id=u.id;
-  d.innerHTML=`<div><b>${u.label}</b><small>${u.hint}</small></div><div class="sw"></div>`;
-  d.onclick=()=>{state.uses[u.id]=!state.uses[u.id];d.classList.toggle("on",state.uses[u.id]);};
-  tg.appendChild(d);
-});
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}}
+function save(list){localStorage.setItem(KEY,JSON.stringify(list));}
 
-// ---------- navigation ----------
+/* ---------- link encoding (data travels inside the link's #hash, never to a server) ---------- */
+function b64u(bytes){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+async function enc(obj){
+  const bytes=new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){
+    const out=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+    return "z"+b64u(out);
+  }
+  return "j"+b64u(bytes);
+}
+async function dec(str){
+  const bytes=unb64u(str.slice(1));
+  if(str[0]==="z") return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+/* ---------- shared UI bits ---------- */
+$$(".terms").forEach(t=>t.textContent=CONFIG.terms.replace(/\s+/g," "));
+$$(".termsToggle").forEach(b=>b.onclick=e=>{e.stopPropagation();const t=b.nextElementSibling;t.classList.toggle("open");
+  b.textContent=t.classList.contains("open")?"Hide terms":"Read the full terms";});
+
+function buildToggles(el, map){
+  el.innerHTML="";
+  CONFIG.uses.forEach(u=>{
+    if(!(u.id in map)) map[u.id]=true;
+    const d=document.createElement("div");
+    d.className="t"+(map[u.id]?" on":""); d.dataset.id=u.id;
+    d.innerHTML=`<div><b>${esc(u.label)}</b><small>${esc(u.hint)}</small></div><div class="sw"></div>`;
+    d.onclick=()=>{map[u.id]=!map[u.id];d.classList.toggle("on",map[u.id]);};
+    el.appendChild(d);
+  });
+}
+function makeAgree(el, obj){ el.onclick=e=>{ if(e.target.closest(".termsToggle")) return; obj.agreed=!obj.agreed; el.classList.toggle("on",obj.agreed); }; }
+
+/* signature pad that also records strokes (so a signature can travel inside a link) */
+function makePad(canvas, hint){
+  const ctx=canvas.getContext("2d"); let drawing=false,last=null,cur=null,W=1;
+  const pad={strokes:[],signed:false};
+  pad.resize=()=>{
+    const r=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+    if(!r.width) return; W=r.width;
+    canvas.width=r.width*dpr; canvas.height=r.height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineCap="round"; ctx.lineJoin="round"; ctx.lineWidth=2.6; ctx.strokeStyle="#2b1d1a"; ctx.fillStyle="#2b1d1a";
+    pad.h=Math.round(r.height*1000/r.width); redraw();
+  };
+  function redraw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height); const k=W/1000;
+    pad.strokes.forEach(s=>{ctx.beginPath();ctx.moveTo(s[0]*k,s[1]*k);for(let i=2;i<s.length;i+=2)ctx.lineTo(s[i]*k,s[i+1]*k);
+      if(s.length===2){ctx.arc(s[0]*k,s[1]*k,1.3,0,7);ctx.fill();}else ctx.stroke();});
+  }
+  const pt=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+  const norm=p=>[Math.round(p.x*1000/W),Math.round(p.y*1000/W)];
+  canvas.addEventListener("pointerdown",e=>{drawing=true;last=pt(e);canvas.setPointerCapture(e.pointerId);
+    cur=norm(last);pad.strokes.push(cur);ctx.beginPath();ctx.arc(last.x,last.y,1.3,0,7);ctx.fill();});
+  canvas.addEventListener("pointermove",e=>{if(!drawing)return;const p=pt(e);
+    ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+    const n=norm(p), L=cur.length; if(Math.abs(n[0]-cur[L-2])+Math.abs(n[1]-cur[L-1])>=4) cur.push(n[0],n[1]);
+    last=p; if(!pad.signed){pad.signed=true;hint.style.display="none";}});
+  ["pointerup","pointercancel"].forEach(ev=>canvas.addEventListener(ev,()=>drawing=false));
+  pad.clear=()=>{pad.strokes=[];pad.signed=false;hint.style.display="flex";ctx.clearRect(0,0,canvas.width,canvas.height);};
+  pad.png=()=>canvas.toDataURL("image/png");
+  pad.data=()=>({h:pad.h||333,s:pad.strokes});
+  window.addEventListener("resize",()=>{ if(canvas.offsetParent) pad.resize(); });
+  return pad;
+}
+function strokesToPng(d, w=600){
+  const c=document.createElement("canvas"); c.width=w; c.height=Math.round((d.h||333)*w/1000);
+  const x=c.getContext("2d"), k=w/1000; x.lineCap="round"; x.lineJoin="round"; x.lineWidth=3; x.strokeStyle=x.fillStyle="#2b1d1a";
+  (d.s||[]).forEach(s=>{x.beginPath();x.moveTo(s[0]*k,s[1]*k);for(let i=2;i<s.length;i+=2)x.lineTo(s[i]*k,s[i+1]*k);
+    if(s.length===2){x.arc(s[0]*k,s[1]*k,1.5,0,7);x.fill();}else x.stroke();});
+  return c.toDataURL("image/png");
+}
+
+/* ---------- navigation ---------- */
 function go(n){
   $$(".step").forEach(s=>s.classList.toggle("on",+s.dataset.step===n));
-  $$(".dots i").forEach((d,i)=>d.classList.toggle("on",i<=Math.min(n,2)));
+  $$("#dots i").forEach((d,i)=>d.classList.toggle("on",i<=Math.min(n,2)));
+  $("#dots").style.visibility = n<=4 ? "visible" : "hidden";
   window.scrollTo(0,0);
-  if(n===2) setTimeout(sizeCanvas,30);
+  if(n===2) setTimeout(pad.resize,30);
+  if(n===5) setTimeout(pPad.resize,30);
 }
 $$("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
-go(0);
 
-// ---------- step 1 ----------
-$$("#adultSeg .opt").forEach(o=>o.onclick=()=>{
-  $$("#adultSeg .opt").forEach(x=>x.classList.remove("sel"));
-  o.classList.add("sel"); state.adult=o.dataset.v==="yes";
-  $("#guardianWrap").style.display=state.adult?"none":"block";
-});
+/* =================== KIOSK FLOW =================== */
+buildToggles($("#toggles"), state.uses);
+const pad=makePad($("#sig"),$("#sigHint"));
+$("#clearSig").onclick=pad.clear;
+makeAgree($("#agree"), state);
+
+function pick(segSel, el){ $$(segSel+" .opt").forEach(x=>x.classList.remove("sel")); el.classList.add("sel"); }
+function refreshMinor(){
+  $("#minorWrap").style.display = state.adult===false ? "block" : "none";
+  $("#guardianBox").style.display = state.adult===false && state.mode ? "block" : "none";
+  $("#pEmailWrap").style.display = state.mode==="email" ? "block" : "none";
+}
+$$("#adultSeg .opt").forEach(o=>o.onclick=()=>{ pick("#adultSeg",o); state.adult=o.dataset.v==="yes"; refreshMinor(); });
+$$("#modeSeg .opt").forEach(o=>o.onclick=()=>{ pick("#modeSeg",o); state.mode=o.dataset.v; refreshMinor(); });
+
 $("#photoIn").onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
   const img=new Image(); const url=URL.createObjectURL(f);
@@ -280,65 +454,46 @@ $("#photoIn").onchange=e=>{
   };
   img.src=url;
 };
-function validContact(v){
-  v=v.trim();
-  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return true;
-  return v.replace(/[^\d]/g,"").length>=8;
-}
+const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+const validContact=v=>isEmail(v)||v.replace(/[^\d]/g,"").length>=8;
+const remote=()=>state.adult===false && state.mode==="email";
+
 $("#next1").onclick=()=>{
-  const name=$("#name"), contact=$("#contact"), g=$("#guardian");
-  [name,contact,g].forEach(i=>i.classList.remove("bad"));
+  const name=$("#name"), contact=$("#contact"), g=$("#guardian"), pe=$("#pEmail");
+  [name,contact,g,pe].forEach(i=>i.classList.remove("bad"));
   let msg="";
   if(name.value.trim().length<2){name.classList.add("bad");msg="Please add your name.";}
   else if(!validContact(contact.value)){contact.classList.add("bad");msg="Please add an email or mobile number.";}
   else if(state.adult===null){msg="Please tell us if you're 18 or older.";}
-  else if(state.adult===false && g.value.trim().length<2){g.classList.add("bad");msg="A parent or guardian needs to give permission.";}
+  else if(state.adult===false && !state.mode){msg="Please choose how your parent will give permission.";}
+  else if(state.adult===false && g.value.trim().length<2){g.classList.add("bad");msg="Please add your parent or guardian's name.";}
+  else if(remote() && !isEmail(pe.value)){pe.classList.add("bad");msg="Please add your parent's email address.";}
   $("#err1").textContent=msg;
   if(msg) return;
-  const minor=!state.adult;
-  $("#sigLabel").textContent = minor ? `${g.value.trim()}, please sign with your finger` : "Sign with your finger";
-  $("#agreeText").textContent = minor
-    ? `I am the parent/guardian of ${name.value.trim()} and agree to them appearing in Gelatissimo's advertising as selected above.`
-    : "I agree to appear in Gelatissimo's advertising as selected above.";
+
+  const child=name.value.trim(), gname=g.value.trim();
+  $("#signArea").style.display = remote() ? "none" : "block";
+  if(remote()){
+    $("#usesLead").textContent=`Choose where you're happy to appear. We'll then email ${first(gname)} to approve.`;
+    $("#submit").textContent=`Send to ${first(gname)} 📧`;
+  }else{
+    $("#usesLead").textContent="All on by default. Switch off anything you'd rather not.";
+    $("#submit").textContent="Done, I'm in! 🍦";
+    const minor=state.adult===false;
+    $("#sigLabel").textContent = minor ? `${gname}, please sign with your finger` : "Sign with your finger";
+    $("#agreeText").textContent = minor
+      ? `I am the parent/guardian of ${child} and agree to them appearing in Gelatissimo's advertising as selected above.`
+      : "I agree to appear in Gelatissimo's advertising as selected above.";
+  }
   go(2);
 };
 
-// ---------- signature pad ----------
-const cv=$("#sig"), ctx=cv.getContext("2d");
-let drawing=false, last=null;
-function sizeCanvas(){
-  const r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
-  if(cv.width===Math.round(r.width*dpr)) return;
-  const prev=state.signed?cv.toDataURL():null;
-  cv.width=r.width*dpr; cv.height=r.height*dpr;
-  ctx.scale(dpr,dpr); ctx.lineCap="round"; ctx.lineJoin="round"; ctx.lineWidth=2.6; ctx.strokeStyle="#2b1d1a";
-  if(prev){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height);i.src=prev;}
-}
-window.addEventListener("resize",()=>{ if($('[data-step="2"]').classList.contains("on")) sizeCanvas(); });
-function pt(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-cv.addEventListener("pointerdown",e=>{drawing=true;last=pt(e);cv.setPointerCapture(e.pointerId);
-  ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle="#2b1d1a";ctx.fill();});
-cv.addEventListener("pointermove",e=>{if(!drawing)return;const p=pt(e);
-  ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
-  if(!state.signed){state.signed=true;$("#sigHint").style.display="none";}});
-["pointerup","pointercancel","pointerleave"].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
-function clearSig(){ctx.clearRect(0,0,cv.width,cv.height);state.signed=false;$("#sigHint").style.display="flex";}
-$("#clearSig").onclick=clearSig;
-
-// ---------- agree + submit ----------
-$("#agree").onclick=e=>{ if(e.target.closest("#termsToggle")) return;
-  state.agreed=!state.agreed; $("#agree").classList.toggle("on",state.agreed); };
-$("#termsToggle").onclick=e=>{e.stopPropagation();const t=$("#terms");t.classList.toggle("open");
-  e.target.textContent=t.classList.contains("open")?"Hide terms":"Read the full terms";};
-
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}}
-function save(list){localStorage.setItem(KEY,JSON.stringify(list));}
-
-$("#submit").onclick=()=>{
+$("#submit").onclick=async()=>{
   let msg="";
-  if(!Object.values(state.uses).some(Boolean)) msg="Switch on at least one place we can use it, or tap Back if you'd rather not take part.";
-  else if(!state.signed) msg="Please sign in the box above.";
-  else if(!state.agreed) msg="Please tick the box to agree.";
+  const anyUse=Object.values(state.uses).some(Boolean);
+  if(!anyUse) msg="Switch on at least one place we can use it, or tap Back if you'd rather not take part.";
+  else if(!remote() && !pad.signed) msg="Please sign in the box above.";
+  else if(!remote() && !state.agreed) msg="Please tick the box to agree.";
   $("#err2").textContent=msg; if(msg) return;
 
   const rec={
@@ -349,21 +504,36 @@ $("#submit").onclick=()=>{
     contact: $("#contact").value.trim(),
     adult: state.adult,
     guardian: state.adult?"":$("#guardian").value.trim(),
+    guardianEmail: remote()?$("#pEmail").value.trim():"",
+    method: remote()?"parent-email":(state.adult?"self":"parent-in-person"),
+    status: remote()?"waiting":"signed",
     uses: CONFIG.uses.filter(u=>state.uses[u.id]).map(u=>u.label),
     declined: CONFIG.uses.filter(u=>!state.uses[u.id]).map(u=>u.label),
-    terms: $("#terms").textContent,
+    terms: CONFIG.terms.replace(/\s+/g," "),
     photo: state.photo,
-    signature: cv.toDataURL("image/png"),
+    signature: remote()?null:pad.png(),
     device: navigator.userAgent
   };
   try{ const list=load(); list.push(rec); save(list); }
   catch(err){ $("#err2").textContent="Couldn't save. Device storage may be full; ask staff to export & clear records."; return; }
 
-  $("#thanksName").textContent=rec.name.split(" ")[0];
-  go(3); startCountdown();
+  if(!remote()){ $("#thanksName").textContent=first(rec.name); go(3); startCountdown(); return; }
+
+  // build the parent's link
+  const payload={r:rec.id,c:rec.name,g:rec.guardian,u:CONFIG.uses.filter(u=>state.uses[u.id]).map(u=>u.id),d:rec.signedAt.slice(0,10),k:CONFIG.campaign};
+  const link=appUrl()+"#p="+await enc(payload);
+  const subject=`Permission for ${first(rec.name)} to appear in a Gelatissimo ad`;
+  const body=`Hi ${first(rec.guardian)},\n\n${first(rec.name)} took part in filming for a Gelatissimo ad today and would like to appear in it. Because ${first(rec.name)} is under 18, we need your permission.\n\nIt takes about 30 seconds. Please open this link on your phone and sign:\n\n${link}\n\nThank you!\nThe Gelatissimo team`;
+  $("#sentParent").textContent=rec.guardian; $("#sentParent2").textContent=first(rec.guardian);
+  $("#mailParent").href=`mailto:${rec.guardianEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $("#parentLinkBox").textContent=link;
+  $("#copyParent").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("#copyParent").textContent="Copied ✓";}catch{$("#copyParent").textContent="Couldn't copy — press and hold the link below";}};
+  if(navigator.share){ $("#shareParent").style.display="block";
+    $("#shareParent").onclick=()=>navigator.share({title:subject,text:body.replace(link,"").replace(/\n{3,}/g,"\n\n"),url:link}).catch(()=>{}); }
+  $("#copyParent").textContent="Copy the link";
+  go(4);
 };
 
-// ---------- reset ----------
 let timer=null;
 function startCountdown(){
   let n=CONFIG.autoResetSeconds; $("#countdown").textContent=n;
@@ -372,19 +542,94 @@ function startCountdown(){
 }
 function reset(){
   clearInterval(timer);
-  ["#name","#contact","#guardian"].forEach(s=>{$(s).value="";$(s).classList.remove("bad")});
-  $$("#adultSeg .opt").forEach(x=>x.classList.remove("sel"));
-  $("#guardianWrap").style.display="none";
-  state.adult=null; state.photo=null; state.agreed=false;
+  ["#name","#contact","#guardian","#pEmail"].forEach(s=>{$(s).value="";$(s).classList.remove("bad")});
+  $$("#adultSeg .opt, #modeSeg .opt").forEach(x=>x.classList.remove("sel"));
+  state.adult=null; state.mode=null; state.photo=null; state.agreed=false; refreshMinor();
   $("#thumb").style.backgroundImage=""; $("#thumb").textContent="📷"; $("#photoLbl").textContent="Take a quick selfie"; $("#photoIn").value="";
-  $$("#toggles .t").forEach(t=>{state.uses[t.dataset.id]=true;t.classList.add("on")});
-  $("#agree").classList.remove("on"); $("#terms").classList.remove("open"); $("#termsToggle").textContent="Read the full terms";
+  CONFIG.uses.forEach(u=>state.uses[u.id]=true); buildToggles($("#toggles"),state.uses);
+  $("#agree").classList.remove("on"); $$(".terms").forEach(t=>t.classList.remove("open")); $$(".termsToggle").forEach(b=>b.textContent="Read the full terms");
   $("#err1").textContent=""; $("#err2").textContent="";
-  clearSig(); go(0);
+  pad.clear(); go(0);
 }
 $("#nextPerson").onclick=reset;
+$("#nextPerson2").onclick=reset;
 
-// ---------- staff panel ----------
+/* =================== PARENT FLOW (opened from the emailed link) =================== */
+const pState={uses:{},agreed:false}; let pData=null;
+const pPad=makePad($("#pSig"),$("#pSigHint"));
+$("#pClearSig").onclick=pPad.clear;
+makeAgree($("#pAgree"), pState);
+
+function startParent(d){
+  pData=d;
+  $("#staffHint").style.display="none";
+  CONFIG.uses.forEach(u=>pState.uses[u.id]=(d.u||[]).includes(u.id));
+  buildToggles($("#pToggles"), pState.uses);
+  $("#pHello").textContent=first(d.g)||"there";
+  $("#pChild").textContent=d.c;
+  $("#pName").value=d.g||"";
+  if(d.d){ const dt=new Date(d.d+"T12:00:00"); $("#pDate").textContent=" on "+dt.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"}); }
+  $("#pAgreeText").textContent=`I am the parent/guardian of ${d.c} and agree to them appearing in Gelatissimo's advertising as selected above.`;
+  go(5);
+}
+function mailBack(subject, body){
+  return `mailto:${CONFIG.teamEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+$("#pSubmit").onclick=async()=>{
+  let msg="";
+  if($("#pName").value.trim().length<2) msg="Please add your full name.";
+  else if(!Object.values(pState.uses).some(Boolean)) msg="Switch on at least one place, or tap “I don't give permission”.";
+  else if(!pPad.signed) msg="Please sign in the box above.";
+  else if(!pState.agreed) msg="Please tick the box to agree.";
+  $("#errP").textContent=msg; if(msg) return;
+  const ans={r:pData.r,c:pData.c,k:pData.k,ok:1,g:$("#pName").value.trim(),
+    u:CONFIG.uses.filter(u=>pState.uses[u.id]).map(u=>u.id),t:new Date().toISOString(),sig:pPad.data()};
+  const link=appUrl()+"#a="+await enc(ans);
+  const subject=`APPROVED: ${pData.c} – Gelatissimo ad consent`;
+  const body=`${ans.g} has approved ${pData.c} appearing in the Gelatissimo ad.\n\nAllowed: ${CONFIG.uses.filter(u=>pState.uses[u.id]).map(u=>u.label).join(", ")}\n\nStaff: open this link on the consent tablet to save the signed approval:\n${link}`;
+  $("#pSend").href=mailBack(subject,body);
+  $("#pSend").onclick=()=>setTimeout(()=>{ $("#pEndIcon").textContent="🍦"; $("#pEndTitle").textContent="Thank you!";
+    $("#pEndText").textContent="Once you've pressed Send in your email app, you're all done. You can close this page."; go(7); },1500);
+  if(navigator.share){ $("#pShare").style.display="block";
+    $("#pShare").onclick=()=>navigator.share({title:subject,text:body}).catch(()=>{}); }
+  $("#pSendNote").textContent = CONFIG.teamEmail ? `It goes to ${CONFIG.teamEmail}` : "";
+  go(6);
+};
+$("#pDecline").onclick=()=>{
+  if(!confirm(`Are you sure? ${pData.c} won't appear in the ad.`)) return;
+  const subject=`NOT APPROVED: ${pData.c} – Gelatissimo ad consent`;
+  const body=`${$("#pName").value.trim()||pData.g} does NOT give permission for ${pData.c} to appear in the Gelatissimo ad. (ref ${pData.r})`;
+  $("#pEndIcon").textContent="👍"; $("#pEndTitle").textContent="No problem";
+  $("#pEndText").innerHTML=`${esc(first(pData.c))} won't appear in the ad. <a href="${esc(mailBack(subject,body))}">Tap here to let us know</a> so we can remove them from the footage.`;
+  go(7);
+};
+
+/* =================== STAFF: receive an approval link =================== */
+let apData=null;
+function startApproval(d){
+  apData=d;
+  const labels=CONFIG.uses.filter(u=>(d.u||[]).includes(u.id)).map(u=>u.label);
+  $("#apSummary").innerHTML=`<div><b>Child</b>${esc(d.c)}</div><div><b>Approved by</b>${esc(d.g)}</div>
+    <div><b>Signed</b>${new Date(d.t).toLocaleString()}</div><div><b>Allowed</b>${labels.map(esc).join(", ")}</div>
+    <img src="${strokesToPng(d.sig)}" alt="signature">`;
+  go(8);
+}
+function clearHash(){ history.replaceState(null,"",location.pathname+location.search); }
+$("#apSkip").onclick=()=>{clearHash();reset();};
+$("#apSave").onclick=()=>{
+  const d=apData, list=load(), labels=CONFIG.uses.filter(u=>(d.u||[]).includes(u.id)).map(u=>u.label);
+  const upd={status:"parent-approved",guardian:d.g,uses:labels,declined:CONFIG.uses.filter(u=>!(d.u||[]).includes(u.id)).map(u=>u.label),
+    signature:strokesToPng(d.sig),parentSignedAt:d.t};
+  let rec=list.find(r=>r.id===d.r);
+  if(rec) Object.assign(rec,upd);
+  else list.push(Object.assign({id:d.r,campaign:d.k||CONFIG.campaign,signedAt:d.t,name:d.c,contact:"",adult:false,method:"parent-email",
+    terms:CONFIG.terms.replace(/\s+/g," "),photo:null,note:"Original kiosk record was on another device"},upd));
+  try{save(list);}catch{ $("#errA").textContent="Couldn't save. Device storage may be full."; return; }
+  clearHash();
+  $("#apSave").textContent="Saved ✓"; setTimeout(()=>{ $("#apSave").textContent="Save to records"; reset(); },1200);
+};
+
+/* =================== STAFF PANEL =================== */
 let taps=0, tapT=null;
 $("#brandTap").onclick=()=>{
   taps++; clearTimeout(tapT); tapT=setTimeout(()=>taps=0,1500);
@@ -393,21 +638,23 @@ $("#brandTap").onclick=()=>{
     if(p===CONFIG.staffPin) openStaff(); else if(p!==null) alert("Wrong PIN");
   }
 };
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const statusPill=r=> r.status==="waiting" ? `<span class="pill wait">Waiting for parent</span>`
+  : r.status==="parent-approved" ? `<span class="pill">Parent approved</span>` : `<span class="pill">Signed</span>`;
 function openStaff(){
-  const list=load();
-  $("#staffSummary").textContent=`${list.length} consent${list.length===1?"":"s"} saved on this device · ${CONFIG.campaign}`;
+  const list=load(), waiting=list.filter(r=>r.status==="waiting").length;
+  $("#staffSummary").textContent=`${list.length} record${list.length===1?"":"s"} on this device${waiting?` · ${waiting} waiting for a parent`:""} · ${CONFIG.campaign}`;
   $("#rows").innerHTML = list.length ? list.map((r,i)=>`<tr>
     <td>${i+1}</td>
     <td>${new Date(r.signedAt).toLocaleString()}</td>
     <td><b>${esc(r.name)}</b></td>
     <td>${esc(r.contact)}</td>
     <td>${r.adult?"Yes":"No"}</td>
-    <td>${esc(r.guardian)}</td>
+    <td>${statusPill(r)}</td>
+    <td>${esc(r.guardian)}${r.guardianEmail?`<br><small>${esc(r.guardianEmail)}</small>`:""}</td>
     <td>${r.uses.map(u=>`<span class="pill">${esc(u)}</span>`).join("")}${(r.declined||[]).map(u=>`<span class="pill no">✕ ${esc(u)}</span>`).join("")}</td>
     <td>${r.photo?`<img class="p" src="${r.photo}">`:"–"}</td>
-    <td><img class="s" src="${r.signature}"></td></tr>`).join("")
-    : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px">No consents yet</td></tr>`;
+    <td>${r.signature?`<img class="s" src="${r.signature}">`:"–"}</td></tr>`).join("")
+    : `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:30px">No consents yet</td></tr>`;
   $("#staff").classList.add("on");
 }
 $("#closeStaff").onclick=()=>$("#staff").classList.remove("on");
@@ -421,9 +668,9 @@ function download(name,text,type){
 const stamp=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
 $("#exportCsv").onclick=()=>{
   const list=load();
-  const cols=["id","signedAt","name","contact","adult","guardian","uses","declined","hasPhoto","campaign"];
+  const cols=["id","signedAt","name","contact","adult","status","guardian","guardianEmail","parentSignedAt","uses","declined","hasPhoto","campaign"];
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const lines=[cols.join(",")].concat(list.map(r=>[r.id,r.signedAt,r.name,r.contact,r.adult?"yes":"no",r.guardian,
+  const lines=[cols.join(",")].concat(list.map(r=>[r.id,r.signedAt,r.name,r.contact,r.adult?"yes":"no",r.status||"signed",r.guardian,r.guardianEmail,r.parentSignedAt,
     r.uses.join("; "),(r.declined||[]).join("; "),r.photo?"yes":"no",r.campaign].map(q).join(",")));
   download(`gelatissimo-consents-${stamp()}.csv`,"﻿"+lines.join("\n"),"text/csv");
 };
@@ -434,6 +681,17 @@ $("#wipe").onclick=()=>{
     localStorage.removeItem(KEY); openStaff();
   }
 };
+
+/* =================== ROUTER =================== */
+async function route(){
+  const h=location.hash;
+  try{
+    if(h.startsWith("#p=")) return startParent(await dec(h.slice(3)));
+    if(h.startsWith("#a=")) return startApproval(await dec(h.slice(3)));
+  }catch(e){ alert("Sorry, this link looks incomplete. Please open it again from the email."); return; }
+}
+window.addEventListener("hashchange",route);
+route();
 </script>
 </body>
 </html>
