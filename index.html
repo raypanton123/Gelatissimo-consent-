@@ -99,6 +99,7 @@
   .scriptnav{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
   .chip{border:2px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
   .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--pink-d);background:#fff0f5;border-radius:8px;padding:3px 9px;margin-bottom:10px}
+  .say .dir{font-style:normal;font-size:13px;font-weight:700;color:var(--pist-d);background:#eef6e7;border-radius:8px;padding:2px 8px;white-space:nowrap}
   .saylbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:14px}
   .dolist{background:#f3f8ee;border-radius:12px;padding:12px 14px 12px 36px;margin:14px 0 0;font-size:15px}
   .dolist li{margin:4px 0}
@@ -732,8 +733,15 @@ $("#showBrief").onclick=()=>{ $("#staff").classList.remove("on"); openScript(); 
 const Y={t:"They said yes 👍",cls:"yes"}, N={t:"They said no",cls:"no",to:"no"}, Q={t:"They have a question",cls:"q",to:"faq"};
 const FAQ_NEXT=[{t:"They're happy now 👍",cls:"yes",to:"age"},{t:"Another question",cls:"q",to:"faq"},N];
 const SCRIPT={
-  start:{tag:"Step 1 · Say hello",title:"Approach someone who might be in the shots",
-    say:["Hi! We're filming an ad for Gelatissimo today and you might be in some of the shots. Would you be happy to appear in it? It's a quick 30-second form on this tablet."],
+  intro:{tag:"Welcome",title:"Hi! What's your name?",name:true},
+  ready:{tag:"Before you approach",title:"Get ready",
+    do:["Pick people who are in or near the shot, and wait until they've finished ordering or paying.","Smile, stand side-on (not blocking their way) and hold the tablet so they can see it.","Know where the camera crew is so you can point to it."],
+    btns:[{t:"I'm ready, show me what to say →",cls:"go",to:"start"}]},
+  start:{tag:"Step 1 · Say hello",title:"Introduce yourself and ask",
+    say:["Hi, sorry to interrupt! I'm {NAME}, I'm with the Gelatissimo team.",
+         "We're filming an ad here today (point to the camera) and you might be in some of the shots.",
+         "Would you be happy to appear in it? It's just a quick 30-second form on this tablet."],
+    do:["Say it as three relaxed sentences, not a speech. Then pause and let them answer."],
     btns:[{...Y,to:"age"},{t:"They're unsure 🤔",cls:"q",to:"unsure"},Q,N,{t:"📋 Rules & end of day",cls:"q",to:"rules"}]},
   unsure:{tag:"They're hesitant",title:"Reassure them, no pressure",
     say:["No pressure at all! It just means we're allowed to use any shots you happen to be in. You choose exactly where it can be used, and you can say no to anything."],
@@ -791,14 +799,18 @@ const SCRIPT={
     btns:[{t:"Next person →",cls:"go",to:"start"}]},
   rules:{tag:"Good to know",title:"Rules & end of day",
     do:["<b>Don't</b> pressure anyone, fill in the form for them, or sign on someone's behalf (except a parent for their own child).","<b>Don't</b> promise they'll definitely be in the ad.","<b>End of day:</b> tap the GELATISSIMO logo 5 times, enter the PIN, and download the spreadsheet and full backup. Records only live on this tablet.","<b>Parent approvals</b> arrive by email. Open each one on this tablet and tap <b>Save to records</b>."],
-    btns:[{t:"← Back to start",cls:"q",to:"start"}]}
+    btns:[{t:"← Back to start",cls:"q",to:"start"},{t:"Change my name",cls:"q",to:"intro"}]}
 };
 const FAQ_LIST=[["q_where","Where will it appear?"],["q_paid","Do I get paid?"],["q_long","How long is it used?"],["q_details","My details?"],["q_change","Can I change my mind?"],["q_sure","Will I definitely be in it?"],["q_see","Can I see the ad first?"],["q_do","What do I have to do?"],["q_kid","Can my kids be in it?"]];
 let sHist=[];
 function showNode(id, push=true){
   if(push && sHist[sHist.length-1]!==id) sHist.push(id);
   const n=SCRIPT[id]; let h=`<span class="tag">${n.tag}</span><h2>${n.title}</h2>`;
-  if(n.say) h+=`<div class="saylbl">Say</div>`+n.say.map(x=>`<p class="say">“${esc(x)}”</p>`).join("");
+  const nm=localStorage.getItem("gel_staff_name")||"";
+  if(n.name) h+=`<p class="lead">Type your first name and it'll appear in your script.</p>
+     <input id="sName" type="text" autocapitalize="words" placeholder="Your first name" value="${esc(nm)}">
+     <div class="choices"><button class="btn go" id="sNameGo">Next →</button></div>`;
+  if(n.say) h+=`<div class="saylbl">Say</div>`+n.say.map(x=>`<p class="say">“${esc(x).replace("{NAME}",`<b>${esc(nm||"[your name]")}</b>`).replace(/\(([^)]+)\)/g,`<span class="dir">👉 $1</span>`)}”</p>`).join("");
   if(n.do) h+=`<ul class="dolist">${n.do.map(x=>`<li>${x}</li>`).join("")}</ul>`;
   if(n.warn) h+=`<div class="warn">${n.warn}</div>`;
   if(n.faq) h+=`<div class="qgrid">${FAQ_LIST.map(([k,t])=>`<button class="btn" data-to="${k}">${t}</button>`).join("")}</div>
@@ -807,10 +819,13 @@ function showNode(id, push=true){
   const c=$("#sCard"); c.innerHTML=h; c.style.animation="none"; c.offsetHeight; c.style.animation="";
   c.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>showNode(b.dataset.to));
   c.querySelectorAll('[data-act="form"]').forEach(b=>b.onclick=closeScript);
+  if(n.name){ const go2=()=>{ localStorage.setItem("gel_staff_name",$("#sName").value.trim()); showNode("ready"); };
+    $("#sNameGo").onclick=go2; $("#sName").onkeydown=e=>{ if(e.key==="Enter") go2(); }; }
   $("#sBack").style.display=sHist.length>1?"":"none";
   window.scrollTo(0,0); $("#brief").scrollTo(0,0);
 }
-function openScript(){ sHist=[]; showNode("start"); $("#brief").classList.add("on"); }
+let scriptOpened=false;
+function openScript(){ sHist=[]; showNode(scriptOpened?"start":"intro"); scriptOpened=true; $("#brief").classList.add("on"); }
 function closeScript(){ $("#brief").classList.remove("on"); reset(); }
 $("#sBack").onclick=()=>{ if(sHist.length>1){ sHist.pop(); showNode(sHist[sHist.length-1],false); } };
 $("#sHome").onclick=()=>{ sHist=[]; showNode("start"); };
