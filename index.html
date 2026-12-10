@@ -37,6 +37,8 @@
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .opt{border:2px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;font-weight:700;cursor:pointer;background:#fffdfb;user-select:none;font-size:18px}
   .opt small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  #modeSeg{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:520px){#modeSeg{grid-template-columns:1fr}}
   .opt.sel{border-color:var(--pink);background:#fff0f5;color:var(--pink-d)}
   .sub{margin-top:6px;padding:14px;border-radius:14px;background:#faf5f0}
   .sub label.f:first-child{margin-top:0}
@@ -141,13 +143,18 @@
         <div class="seg" id="modeSeg">
           <div class="opt" data-v="here">My parent is here<small>They'll sign now</small></div>
           <div class="opt" data-v="email">Email my parent<small>They sign from their phone</small></div>
+          <div class="opt" data-v="me">Email it to me<small>I'll show my parent</small></div>
         </div>
         <div class="sub" id="guardianBox" style="display:none;margin-top:12px">
-          <label class="f" for="guardian">Parent or guardian's full name</label>
+          <label class="f" for="guardian">Parent or guardian's full name <small id="gOpt" style="display:none">(optional)</small></label>
           <input id="guardian" type="text" autocapitalize="words" placeholder="Parent / guardian name">
           <div id="pEmailWrap" style="display:none">
             <label class="f" for="pEmail">Parent or guardian's email</label>
             <input id="pEmail" type="email" inputmode="email" autocomplete="off" placeholder="parent@email.com">
+          </div>
+          <div id="tEmailWrap" style="display:none">
+            <label class="f" for="tEmail">Your email <small>(we'll send you a link to show your parent)</small></label>
+            <input id="tEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com">
           </div>
         </div>
       </div>
@@ -211,8 +218,8 @@
     <section class="step center" data-step="4">
       <div class="big">📧</div>
       <h1>Almost done!</h1>
-      <p class="lead">Tap below to email <b id="sentParent"></b> a link. They can sign from their phone in 30 seconds.</p>
-      <a class="btn" id="mailParent" href="#">Email the link to <span id="sentParent2"></span></a>
+      <p class="lead" id="sentLead"></p>
+      <a class="btn" id="mailParent" href="#"></a>
       <button class="btn outline" id="shareParent" style="display:none">Text it or share another way</button>
       <button class="btn outline" id="copyParent">Copy the link</button>
       <div class="linkbox" id="parentLinkBox"></div>
@@ -437,6 +444,9 @@ function refreshMinor(){
   $("#minorWrap").style.display = state.adult===false ? "block" : "none";
   $("#guardianBox").style.display = state.adult===false && state.mode ? "block" : "none";
   $("#pEmailWrap").style.display = state.mode==="email" ? "block" : "none";
+  $("#tEmailWrap").style.display = state.mode==="me" ? "block" : "none";
+  $("#gOpt").style.display = state.mode==="me" ? "inline" : "none";
+  if(state.mode==="me" && !$("#tEmail").value && isEmail($("#contact").value)) $("#tEmail").value=$("#contact").value.trim();
 }
 $$("#adultSeg .opt").forEach(o=>o.onclick=()=>{ pick("#adultSeg",o); state.adult=o.dataset.v==="yes"; refreshMinor(); });
 $$("#modeSeg .opt").forEach(o=>o.onclick=()=>{ pick("#modeSeg",o); state.mode=o.dataset.v; refreshMinor(); });
@@ -456,26 +466,30 @@ $("#photoIn").onchange=e=>{
 };
 const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 const validContact=v=>isEmail(v)||v.replace(/[^\d]/g,"").length>=8;
-const remote=()=>state.adult===false && state.mode==="email";
+const remote=()=>state.adult===false && (state.mode==="email"||state.mode==="me");
+const toMe=()=>state.adult===false && state.mode==="me";
 
 $("#next1").onclick=()=>{
-  const name=$("#name"), contact=$("#contact"), g=$("#guardian"), pe=$("#pEmail");
-  [name,contact,g,pe].forEach(i=>i.classList.remove("bad"));
+  const name=$("#name"), contact=$("#contact"), g=$("#guardian"), pe=$("#pEmail"), te=$("#tEmail");
+  [name,contact,g,pe,te].forEach(i=>i.classList.remove("bad"));
   let msg="";
   if(name.value.trim().length<2){name.classList.add("bad");msg="Please add your name.";}
   else if(!validContact(contact.value)){contact.classList.add("bad");msg="Please add an email or mobile number.";}
   else if(state.adult===null){msg="Please tell us if you're 18 or older.";}
   else if(state.adult===false && !state.mode){msg="Please choose how your parent will give permission.";}
-  else if(state.adult===false && g.value.trim().length<2){g.classList.add("bad");msg="Please add your parent or guardian's name.";}
-  else if(remote() && !isEmail(pe.value)){pe.classList.add("bad");msg="Please add your parent's email address.";}
+  else if(state.adult===false && !toMe() && g.value.trim().length<2){g.classList.add("bad");msg="Please add your parent or guardian's name.";}
+  else if(state.mode==="email" && remote() && !isEmail(pe.value)){pe.classList.add("bad");msg="Please add your parent's email address.";}
+  else if(toMe() && !isEmail(te.value)){te.classList.add("bad");msg="Please add your email address so we can send you the link.";}
   $("#err1").textContent=msg;
   if(msg) return;
 
   const child=name.value.trim(), gname=g.value.trim();
   $("#signArea").style.display = remote() ? "none" : "block";
   if(remote()){
-    $("#usesLead").textContent=`Choose where you're happy to appear. We'll then email ${first(gname)} to approve.`;
-    $("#submit").textContent=`Send to ${first(gname)} 📧`;
+    $("#usesLead").textContent= toMe()
+      ? "Choose where you're happy to appear. We'll then email you a link for your parent to approve."
+      : `Choose where you're happy to appear. We'll then email ${first(gname)} to approve.`;
+    $("#submit").textContent= toMe() ? "Email me the link 📧" : `Send to ${first(gname)} 📧`;
   }else{
     $("#usesLead").textContent="All on by default. Switch off anything you'd rather not.";
     $("#submit").textContent="Done, I'm in! 🍦";
@@ -504,8 +518,9 @@ $("#submit").onclick=async()=>{
     contact: $("#contact").value.trim(),
     adult: state.adult,
     guardian: state.adult?"":$("#guardian").value.trim(),
-    guardianEmail: remote()?$("#pEmail").value.trim():"",
-    method: remote()?"parent-email":(state.adult?"self":"parent-in-person"),
+    guardianEmail: state.mode==="email"&&remote()?$("#pEmail").value.trim():"",
+    sentTo: toMe()?$("#tEmail").value.trim():(remote()?$("#pEmail").value.trim():""),
+    method: toMe()?"link-sent-to-teen":remote()?"parent-email":(state.adult?"self":"parent-in-person"),
     status: remote()?"waiting":"signed",
     uses: CONFIG.uses.filter(u=>state.uses[u.id]).map(u=>u.label),
     declined: CONFIG.uses.filter(u=>!state.uses[u.id]).map(u=>u.label),
@@ -522,10 +537,20 @@ $("#submit").onclick=async()=>{
   // build the parent's link
   const payload={r:rec.id,c:rec.name,g:rec.guardian,u:CONFIG.uses.filter(u=>state.uses[u.id]).map(u=>u.id),d:rec.signedAt.slice(0,10),k:CONFIG.campaign};
   const link=appUrl()+"#p="+await enc(payload);
-  const subject=`Permission for ${first(rec.name)} to appear in a Gelatissimo ad`;
-  const body=`Hi ${first(rec.guardian)},\n\n${first(rec.name)} took part in filming for a Gelatissimo ad today and would like to appear in it. Because ${first(rec.name)} is under 18, we need your permission.\n\nIt takes about 30 seconds. Please open this link on your phone and sign:\n\n${link}\n\nThank you!\nThe Gelatissimo team`;
-  $("#sentParent").textContent=rec.guardian; $("#sentParent2").textContent=first(rec.guardian);
-  $("#mailParent").href=`mailto:${rec.guardianEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const kid=first(rec.name), mum=first(rec.guardian);
+  let subject, body;
+  if(toMe()){
+    subject=`${kid}, we need your parent's OK for the Gelatissimo ad`;
+    body=`Hi ${kid},\n\nThanks for being part of our Gelatissimo ad today! 🍦\n\nBecause you're under 18, we need ${mum||"a parent or guardian"} to say it's OK before we can use the footage of you.\n\nWhat to do: show this email to ${mum||"your parent or guardian"}, or forward it to them. They just tap the link below and sign on their phone. It takes about 30 seconds:\n\n${link}\n\nThanks!\nThe Gelatissimo team`;
+    $("#sentLead").innerHTML=`Tap below to email the link to <b>${esc(rec.sentTo)}</b>. Show it to ${esc(mum||"your parent")} or forward it, and they sign from their phone.`;
+    $("#mailParent").textContent="Email the link to me";
+  }else{
+    subject=`Permission for ${kid} to appear in a Gelatissimo ad`;
+    body=`Hi ${mum},\n\n${first(rec.name)} took part in filming for a Gelatissimo ad today and would like to appear in it. Because ${first(rec.name)} is under 18, we need your permission.\n\nIt takes about 30 seconds. Please open this link on your phone and sign:\n\n${link}\n\nThank you!\nThe Gelatissimo team`;
+    $("#sentLead").innerHTML=`Tap below to email <b>${esc(rec.guardian)}</b> a link. They can sign from their phone in 30 seconds.`;
+    $("#mailParent").textContent=`Email the link to ${mum}`;
+  }
+  $("#mailParent").href=`mailto:${rec.sentTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   $("#parentLinkBox").textContent=link;
   $("#copyParent").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("#copyParent").textContent="Copied ✓";}catch{$("#copyParent").textContent="Couldn't copy — press and hold the link below";}};
   if(navigator.share){ $("#shareParent").style.display="block";
@@ -542,7 +567,7 @@ function startCountdown(){
 }
 function reset(){
   clearInterval(timer);
-  ["#name","#contact","#guardian","#pEmail"].forEach(s=>{$(s).value="";$(s).classList.remove("bad")});
+  ["#name","#contact","#guardian","#pEmail","#tEmail"].forEach(s=>{$(s).value="";$(s).classList.remove("bad")});
   $$("#adultSeg .opt, #modeSeg .opt").forEach(x=>x.classList.remove("sel"));
   state.adult=null; state.mode=null; state.photo=null; state.agreed=false; refreshMinor();
   $("#thumb").style.backgroundImage=""; $("#thumb").textContent="📷"; $("#photoLbl").textContent="Take a quick selfie"; $("#photoIn").value="";
@@ -650,7 +675,7 @@ function openStaff(){
     <td>${esc(r.contact)}</td>
     <td>${r.adult?"Yes":"No"}</td>
     <td>${statusPill(r)}</td>
-    <td>${esc(r.guardian)}${r.guardianEmail?`<br><small>${esc(r.guardianEmail)}</small>`:""}</td>
+    <td>${esc(r.guardian)}${r.guardianEmail?`<br><small>${esc(r.guardianEmail)}</small>`:""}${r.method==="link-sent-to-teen"?`<br><small>link sent to ${esc(r.sentTo)}</small>`:""}</td>
     <td>${r.uses.map(u=>`<span class="pill">${esc(u)}</span>`).join("")}${(r.declined||[]).map(u=>`<span class="pill no">✕ ${esc(u)}</span>`).join("")}</td>
     <td>${r.photo?`<img class="p" src="${r.photo}">`:"–"}</td>
     <td>${r.signature?`<img class="s" src="${r.signature}">`:"–"}</td></tr>`).join("")
@@ -668,9 +693,9 @@ function download(name,text,type){
 const stamp=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
 $("#exportCsv").onclick=()=>{
   const list=load();
-  const cols=["id","signedAt","name","contact","adult","status","guardian","guardianEmail","parentSignedAt","uses","declined","hasPhoto","campaign"];
+  const cols=["id","signedAt","name","contact","adult","status","guardian","guardianEmail","sentTo","parentSignedAt","uses","declined","hasPhoto","campaign"];
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const lines=[cols.join(",")].concat(list.map(r=>[r.id,r.signedAt,r.name,r.contact,r.adult?"yes":"no",r.status||"signed",r.guardian,r.guardianEmail,r.parentSignedAt,
+  const lines=[cols.join(",")].concat(list.map(r=>[r.id,r.signedAt,r.name,r.contact,r.adult?"yes":"no",r.status||"signed",r.guardian,r.guardianEmail,r.sentTo,r.parentSignedAt,
     r.uses.join("; "),(r.declined||[]).join("; "),r.photo?"yes":"no",r.campaign].map(q).join(",")));
   download(`gelatissimo-consents-${stamp()}.csv`,"﻿"+lines.join("\n"),"text/csv");
 };
