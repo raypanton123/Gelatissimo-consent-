@@ -92,6 +92,20 @@
   .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#eef6e7;color:var(--pist-d);margin:1px;white-space:nowrap}
   .pill.no{background:#fbeaea;color:var(--err)}
   .pill.wait{background:#fff3d6;color:#9a6a00}
+  /* staff briefing */
+  #brief{position:fixed;inset:0;background:var(--cream);overflow:auto;z-index:20;display:none}
+  #brief.on{display:block}
+  #brief .card{flex:none}
+  #brief h3{font-size:19px;margin:22px 0 8px;display:flex;gap:10px;align-items:center}
+  #brief h3 .n{width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+  #brief p,#brief li{font-size:16px}
+  #brief ul{margin:6px 0;padding-left:22px}
+  #brief li{margin:5px 0}
+  .say{background:#fff0f5;border-left:4px solid var(--pink);border-radius:10px;padding:12px 14px;font-size:17px!important;font-style:italic;margin:8px 0}
+  .faq{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;background:#faf5f0;border-radius:12px;padding:12px 14px}
+  .faq b{color:var(--muted);white-space:nowrap}
+  .tip{font-size:14px;color:var(--muted)}
+  @media(max-width:520px){.faq{grid-template-columns:1fr}.faq b{margin-top:6px}}
   @media print{
     #staff .row,#staff .noprint{display:none!important}
     #app{display:none}
@@ -100,6 +114,72 @@
 </style>
 </head>
 <body>
+<!-- STAFF BRIEFING (shown when the app opens) -->
+<div id="brief">
+  <div class="wrap">
+    <header><div class="brand">GELATISSIMO <span>●</span></div><div class="tip">Staff briefing</div></header>
+    <div class="card">
+      <h1>Before you start 👋</h1>
+      <p class="lead">A quick guide for whoever is holding the tablet: what to say, and how to get people signed in about 30 seconds.</p>
+
+      <h3><span class="n">1</span>Say hello</h3>
+      <p>Approach people who might appear in the shots. Keep it light and friendly:</p>
+      <p class="say">“Hi! We're filming an ad for Gelatissimo today and you might be in some of the shots. Would you be happy to appear in it? It's a quick 30-second form on this tablet.”</p>
+
+      <h3><span class="n">2</span>Explain it simply</h3>
+      <p>Most people just want to know these things:</p>
+      <div class="faq">
+        <b>What's it for?</b><span>Gelatissimo ads: TV and online video, social media, posters in store, and the website.</span>
+        <b>Can I choose?</b><span>Yes. They can switch off anywhere they don't want to appear.</span>
+        <b>Do I get paid?</b><span>No, it's voluntary and free.</span>
+        <b>How long for?</b><span>Up to 3 years.</span>
+        <b>My details?</b><span>Only used to contact them about this ad. Never shared or published.</span>
+        <b>Change my mind?</b><span>Yes. They can contact Gelatissimo to stop future use.</span>
+        <b>Will I be in it?</b><span>Maybe. Not everyone filmed makes the final cut, so don't promise.</span>
+      </div>
+
+      <h3><span class="n">3</span>Hand over the tablet</h3>
+      <ul>
+        <li>Let them fill it in themselves. Stay close in case they have a question.</li>
+        <li>They'll enter their name and email or mobile, choose where it can be used, then <b>sign with their finger</b> and tick “I agree”.</li>
+        <li>The tablet resets itself for the next person.</li>
+      </ul>
+
+      <h3><span class="n">4</span>Under 18? A parent must say yes</h3>
+      <p>Ask: <i>“Are you over 18?”</i> If not, the app gives three options:</p>
+      <ul>
+        <li><b>My parent is here:</b> the parent signs on the tablet.</li>
+        <li><b>Email my parent:</b> enter the parent's email. A link goes to them to sign on their phone.</li>
+        <li><b>Email it to me:</b> if they don't know the email. The link goes to the teen to show or forward to their parent.</li>
+      </ul>
+      <p>For the email options, <b>you tap the email button and press Send</b> in the Mail app. Until the parent signs, treat that person as <b>not approved</b>.</p>
+      <p class="say">“Because you're under 18 we just need a parent to OK it. We'll send them a link and they can sign on their phone.”</p>
+
+      <h3><span class="n">5</span>If someone says no</h3>
+      <ul>
+        <li>That's completely fine. Thank them and don't push.</li>
+        <li>Tell the camera crew, and note what they're wearing, so they're kept out of the final ad.</li>
+      </ul>
+
+      <h3><span class="n">6</span>Please don't</h3>
+      <ul>
+        <li>Pressure anyone or fill in the form for them.</li>
+        <li>Sign on someone else's behalf (except a parent for their own child).</li>
+        <li>Promise they'll definitely be in the ad.</li>
+      </ul>
+
+      <h3><span class="n">7</span>End of the day</h3>
+      <ul>
+        <li>Tap the <b>GELATISSIMO</b> logo 5 times and enter the staff PIN.</li>
+        <li>Download the spreadsheet and full backup. Records only live on this tablet.</li>
+        <li>Open any parent approval emails on this tablet and tap <b>Save to records</b>.</li>
+      </ul>
+
+      <button class="btn" id="startApp">Got it, start the app →</button>
+    </div>
+  </div>
+</div>
+
 <div id="app" class="wrap">
   <header>
     <div class="brand" id="brandTap">GELATISSIMO <span>●</span></div>
@@ -302,6 +382,7 @@
       <button class="btn" id="exportCsv">Download spreadsheet (CSV)</button>
       <button class="btn green" id="exportJson">Download full backup (with signatures)</button>
       <button class="btn ghost" style="border:2px solid var(--line)" id="printBtn">Print / Save as PDF</button>
+      <button class="btn ghost" style="border:2px solid var(--line)" id="showBrief">Staff briefing</button>
     </div>
     <table>
       <thead><tr><th>#</th><th>When</th><th>Name</th><th>Contact</th><th>18+</th><th>Status</th><th>Parent / guardian</th><th>Allowed uses</th><th>Photo</th><th>Signature</th></tr></thead>
@@ -684,6 +765,8 @@ function openStaff(){
 }
 $("#closeStaff").onclick=()=>$("#staff").classList.remove("on");
 $("#printBtn").onclick=()=>window.print();
+$("#showBrief").onclick=()=>{ $("#staff").classList.remove("on"); $("#brief").classList.add("on"); window.scrollTo(0,0); };
+$("#startApp").onclick=()=>{ $("#brief").classList.remove("on"); reset(); };
 
 function download(name,text,type){
   const a=document.createElement("a");
@@ -714,6 +797,7 @@ async function route(){
     if(h.startsWith("#p=")) return startParent(await dec(h.slice(3)));
     if(h.startsWith("#a=")) return startApproval(await dec(h.slice(3)));
   }catch(e){ alert("Sorry, this link looks incomplete. Please open it again from the email."); return; }
+  if(!h) $("#brief").classList.add("on");   // staff briefing when the app is first opened
 }
 window.addEventListener("hashchange",route);
 route();
