@@ -95,17 +95,28 @@
   /* staff briefing */
   #brief{position:fixed;inset:0;background:var(--cream);overflow:auto;z-index:20;display:none}
   #brief.on{display:block}
-  #brief .card{flex:none}
-  #brief h3{font-size:19px;margin:22px 0 8px;display:flex;gap:10px;align-items:center}
-  #brief h3 .n{width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+  #brief .card{flex:none;animation:in .25s ease}
+  .scriptnav{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .chip{border:2px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--pink-d);background:#fff0f5;border-radius:8px;padding:3px 9px;margin-bottom:10px}
+  .saylbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:14px}
+  .dolist{background:#f3f8ee;border-radius:12px;padding:12px 14px 12px 36px;margin:14px 0 0;font-size:15px}
+  .dolist li{margin:4px 0}
+  .warn{background:#fff3d6;color:#7a5500;border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
+  .choices{display:grid;gap:10px;margin-top:22px}
+  .choices .btn{margin:0;font-size:18px;padding:16px}
+  .btn.yes{background:var(--pist-d);box-shadow:0 4px 0 #456d2b}
+  .btn.no{background:#fff;color:var(--err);border:2px solid #f0c9c4;box-shadow:none}
+  .btn.q{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+  .btn.go{background:var(--pink)}
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .qgrid .btn{margin:0;font-size:16px;padding:14px 10px;background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;font-weight:700}
+  @media(max-width:520px){.qgrid{grid-template-columns:1fr}}
   #brief p,#brief li{font-size:16px}
   #brief ul{margin:6px 0;padding-left:22px}
   #brief li{margin:5px 0}
   .say{background:#fff0f5;border-left:4px solid var(--pink);border-radius:10px;padding:12px 14px;font-size:17px!important;font-style:italic;margin:8px 0}
-  .faq{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;background:#faf5f0;border-radius:12px;padding:12px 14px}
-  .faq b{color:var(--muted);white-space:nowrap}
   .tip{font-size:14px;color:var(--muted)}
-  @media(max-width:520px){.faq{grid-template-columns:1fr}.faq b{margin-top:6px}}
   @media print{
     #staff .row,#staff .noprint{display:none!important}
     #app{display:none}
@@ -114,69 +125,19 @@
 </style>
 </head>
 <body>
-<!-- STAFF BRIEFING (shown when the app opens) -->
+<!-- STAFF SCRIPT (step-by-step, shown when the app opens) -->
 <div id="brief">
   <div class="wrap">
-    <header><div class="brand">GELATISSIMO <span>●</span></div><div class="tip">Staff briefing</div></header>
-    <div class="card">
-      <h1>Before you start 👋</h1>
-      <p class="lead">A quick guide for whoever is holding the tablet: what to say, and how to get people signed in about 30 seconds.</p>
-
-      <h3><span class="n">1</span>Say hello</h3>
-      <p>Approach people who might appear in the shots. Keep it light and friendly:</p>
-      <p class="say">“Hi! We're filming an ad for Gelatissimo today and you might be in some of the shots. Would you be happy to appear in it? It's a quick 30-second form on this tablet.”</p>
-
-      <h3><span class="n">2</span>Explain it simply</h3>
-      <p>Most people just want to know these things:</p>
-      <div class="faq">
-        <b>What's it for?</b><span>Gelatissimo ads: TV and online video, social media, posters in store, and the website.</span>
-        <b>Can I choose?</b><span>Yes. They can switch off anywhere they don't want to appear.</span>
-        <b>Do I get paid?</b><span>No, it's voluntary and free.</span>
-        <b>How long for?</b><span>Up to 3 years.</span>
-        <b>My details?</b><span>Only used to contact them about this ad. Never shared or published.</span>
-        <b>Change my mind?</b><span>Yes. They can contact Gelatissimo to stop future use.</span>
-        <b>Will I be in it?</b><span>Maybe. Not everyone filmed makes the final cut, so don't promise.</span>
-      </div>
-
-      <h3><span class="n">3</span>Hand over the tablet</h3>
-      <ul>
-        <li>Let them fill it in themselves. Stay close in case they have a question.</li>
-        <li>They'll enter their name and email or mobile, choose where it can be used, then <b>sign with their finger</b> and tick “I agree”.</li>
-        <li>The tablet resets itself for the next person.</li>
-      </ul>
-
-      <h3><span class="n">4</span>Under 18? A parent must say yes</h3>
-      <p>Ask: <i>“Are you over 18?”</i> If not, the app gives three options:</p>
-      <ul>
-        <li><b>My parent is here:</b> the parent signs on the tablet.</li>
-        <li><b>Email my parent:</b> enter the parent's email. A link goes to them to sign on their phone.</li>
-        <li><b>Email it to me:</b> if they don't know the email. The link goes to the teen to show or forward to their parent.</li>
-      </ul>
-      <p>For the email options, <b>you tap the email button and press Send</b> in the Mail app. Until the parent signs, treat that person as <b>not approved</b>.</p>
-      <p class="say">“Because you're under 18 we just need a parent to OK it. We'll send them a link and they can sign on their phone.”</p>
-
-      <h3><span class="n">5</span>If someone says no</h3>
-      <ul>
-        <li>That's completely fine. Thank them and don't push.</li>
-        <li>Tell the camera crew, and note what they're wearing, so they're kept out of the final ad.</li>
-      </ul>
-
-      <h3><span class="n">6</span>Please don't</h3>
-      <ul>
-        <li>Pressure anyone or fill in the form for them.</li>
-        <li>Sign on someone else's behalf (except a parent for their own child).</li>
-        <li>Promise they'll definitely be in the ad.</li>
-      </ul>
-
-      <h3><span class="n">7</span>End of the day</h3>
-      <ul>
-        <li>Tap the <b>GELATISSIMO</b> logo 5 times and enter the staff PIN.</li>
-        <li>Download the spreadsheet and full backup. Records only live on this tablet.</li>
-        <li>Open any parent approval emails on this tablet and tap <b>Save to records</b>.</li>
-      </ul>
-
-      <button class="btn" id="startApp">Got it, start the app →</button>
+    <header>
+      <div class="brand">GELATISSIMO <span>●</span></div>
+      <div class="tip">Staff script · not for customers</div>
+    </header>
+    <div class="scriptnav">
+      <button class="chip" id="sBack">← Back</button>
+      <button class="chip" id="sHome">↺ Start over</button>
+      <button class="chip" id="sSkip">Skip to the form →</button>
     </div>
+    <div class="card" id="sCard"></div>
   </div>
 </div>
 
@@ -367,7 +328,7 @@
       <button class="btn ghost" id="apSkip">Not now</button>
     </section>
   </div>
-  <p class="foot" id="staffHint">Staff: tap the logo 5 times</p>
+  <p class="foot" id="staffHint"><button class="chip" id="openScript">📋 Staff script</button><br><br>Staff: tap the logo 5 times for records</p>
 </div>
 
 <!-- STAFF PANEL -->
@@ -382,7 +343,7 @@
       <button class="btn" id="exportCsv">Download spreadsheet (CSV)</button>
       <button class="btn green" id="exportJson">Download full backup (with signatures)</button>
       <button class="btn ghost" style="border:2px solid var(--line)" id="printBtn">Print / Save as PDF</button>
-      <button class="btn ghost" style="border:2px solid var(--line)" id="showBrief">Staff briefing</button>
+      <button class="btn ghost" style="border:2px solid var(--line)" id="showBrief">Staff script</button>
     </div>
     <table>
       <thead><tr><th>#</th><th>When</th><th>Name</th><th>Contact</th><th>18+</th><th>Status</th><th>Parent / guardian</th><th>Allowed uses</th><th>Photo</th><th>Signature</th></tr></thead>
@@ -765,8 +726,96 @@ function openStaff(){
 }
 $("#closeStaff").onclick=()=>$("#staff").classList.remove("on");
 $("#printBtn").onclick=()=>window.print();
-$("#showBrief").onclick=()=>{ $("#staff").classList.remove("on"); $("#brief").classList.add("on"); window.scrollTo(0,0); };
-$("#startApp").onclick=()=>{ $("#brief").classList.remove("on"); reset(); };
+$("#showBrief").onclick=()=>{ $("#staff").classList.remove("on"); openScript(); };
+
+/* =================== STAFF SCRIPT (decision tree) =================== */
+const Y={t:"They said yes 👍",cls:"yes"}, N={t:"They said no",cls:"no",to:"no"}, Q={t:"They have a question",cls:"q",to:"faq"};
+const FAQ_NEXT=[{t:"They're happy now 👍",cls:"yes",to:"age"},{t:"Another question",cls:"q",to:"faq"},N];
+const SCRIPT={
+  start:{tag:"Step 1 · Say hello",title:"Approach someone who might be in the shots",
+    say:["Hi! We're filming an ad for Gelatissimo today and you might be in some of the shots. Would you be happy to appear in it? It's a quick 30-second form on this tablet."],
+    btns:[{...Y,to:"age"},{t:"They're unsure 🤔",cls:"q",to:"unsure"},Q,N,{t:"📋 Rules & end of day",cls:"q",to:"rules"}]},
+  unsure:{tag:"They're hesitant",title:"Reassure them, no pressure",
+    say:["No pressure at all! It just means we're allowed to use any shots you happen to be in. You choose exactly where it can be used, and you can say no to anything."],
+    btns:[{...Y,to:"age"},Q,N]},
+  faq:{tag:"Questions",title:"What are they asking?",faq:true},
+  q_where:{tag:"Question",title:"“Where will it appear?”",
+    say:["It could be in TV and online video ads, on Gelatissimo's social media like Instagram and TikTok, on posters and screens in store, and on their website and emails. You can switch off any of those on the form."],btns:FAQ_NEXT},
+  q_paid:{tag:"Question",title:"“Do I get paid?”",
+    say:["It's voluntary, so there's no payment. It's just a fun chance to be in the ad!"],btns:FAQ_NEXT},
+  q_long:{tag:"Question",title:"“How long will it be used?”",
+    say:["Gelatissimo can use it for up to 3 years."],btns:FAQ_NEXT},
+  q_details:{tag:"Question",title:"“What happens to my details?”",
+    say:["Your email or number is only used to contact you about this ad. It's never shared or published."],btns:FAQ_NEXT},
+  q_change:{tag:"Question",title:"“Can I change my mind?”",
+    say:["Yes. You can contact Gelatissimo to stop it being used in future. Anything already printed or published might not be able to be pulled back, though."],btns:FAQ_NEXT},
+  q_sure:{tag:"Question",title:"“Will I definitely be in it?”",
+    say:["Not necessarily. Not everyone filmed makes the final cut. This just means we're allowed to use it if you do."],btns:FAQ_NEXT},
+  q_see:{tag:"Question",title:"“Can I see the ad first?”",
+    say:["You won't be able to approve the final edit, but you do get to choose where it's used."],btns:FAQ_NEXT},
+  q_do:{tag:"Question",title:"“What do I have to do?”",
+    say:["Just pop your name and email or number on the tablet, choose where you're happy to appear, and sign with your finger. About 30 seconds."],btns:FAQ_NEXT},
+  q_kid:{tag:"Question",title:"“Can my kids be in it too?”",
+    say:["Absolutely! Because they're under 18, you'd just sign for them on the tablet. Each child needs their own form."],
+    do:["Each child fills in their own form, taps <b>No</b> at “Are you 18?”, then <b>My parent is here</b>. The parent signs."],btns:FAQ_NEXT},
+  age:{tag:"Step 2 · Check age",title:"Ask their age",
+    say:["Great! Just quickly, are you 18 or over?"],
+    btns:[{t:"18 or over",cls:"yes",to:"adult"},{t:"Under 18",cls:"q",to:"minor"}]},
+  adult:{tag:"Step 3 · Hand over",title:"Hand them the tablet",
+    say:["Perfect, here you go. Just pop in your details, choose where you're happy to appear, and sign with your finger at the end."],
+    do:["Stay close in case they get stuck.","When they're done, the tablet resets itself. Tap <b>📋 Staff script</b> for the next person."],
+    btns:[{t:"Start the form →",cls:"go",act:"form"}]},
+  minor:{tag:"Under 18",title:"They need a parent's OK",
+    say:["Because you're under 18, we need a parent or guardian to say it's OK. Is your mum, dad or guardian here with you?"],
+    btns:[{t:"Parent is here",cls:"yes",to:"pHere"},{t:"Not here, but they know the parent's email",cls:"q",to:"pEmail"},{t:"Not here, and they don't know the email",cls:"q",to:"pTeen"}]},
+  pHere:{tag:"Under 18 · Parent here",title:"Talk to the parent",
+    say:["Hi! We're filming a Gelatissimo ad today and your child might be in it. As they're under 18, we just need your OK. It's a 30-second form. Would you be happy to sign?"],
+    btns:[{t:"Parent said yes 👍",cls:"yes",to:"pHereYes"},{t:"Parent has a question",cls:"q",to:"faq"},{t:"Parent said no",cls:"no",to:"no"}]},
+  pHereYes:{tag:"Under 18 · Parent here",title:"Hand over the tablet",
+    say:["Thank you! Your child can fill in their details, and you'll sign at the end."],
+    do:["At “Are you 18 or older?” they tap <b>No</b>, then <b>My parent is here</b>.","Type the parent's name. <b>The parent signs</b> on the last screen, not the child."],
+    btns:[{t:"Start the form →",cls:"go",act:"form"}]},
+  pEmail:{tag:"Under 18 · Email the parent",title:"Send the parent a link",
+    say:["No problem! Pop your parent's email in and we'll send them a link. They can sign on their phone in about 30 seconds."],
+    do:["At “Are you 18 or older?” they tap <b>No</b>, then <b>Email my parent</b>, and enter the parent's name and email.","On the last screen, <b>you</b> tap the email button, then press <b>Send</b> in Mail."],
+    warn:"⚠️ They're <b>not approved</b> until the parent signs. Let the camera crew know.",
+    btns:[{t:"Start the form →",cls:"go",act:"form"}]},
+  pTeen:{tag:"Under 18 · Email the teen",title:"Send the link to them instead",
+    say:["That's fine! We'll email the link to you. Just show it to your mum, dad or guardian, or forward it to them, and they can sign on their phone."],
+    do:["At “Are you 18 or older?” they tap <b>No</b>, then <b>Email it to me</b>, and check their email is right.","On the last screen, <b>you</b> tap the email button, then press <b>Send</b> in Mail."],
+    warn:"⚠️ They're <b>not approved</b> until the parent signs. Let the camera crew know.",
+    btns:[{t:"Start the form →",cls:"go",act:"form"}]},
+  no:{tag:"They said no",title:"That's completely fine",
+    say:["No worries at all, thanks for your time! Enjoy your gelato. 🍦"],
+    do:["Don't push or ask again.","Tell the camera crew, and note what they're wearing, so they're kept out of the final ad."],
+    btns:[{t:"Next person →",cls:"go",to:"start"}]},
+  rules:{tag:"Good to know",title:"Rules & end of day",
+    do:["<b>Don't</b> pressure anyone, fill in the form for them, or sign on someone's behalf (except a parent for their own child).","<b>Don't</b> promise they'll definitely be in the ad.","<b>End of day:</b> tap the GELATISSIMO logo 5 times, enter the PIN, and download the spreadsheet and full backup. Records only live on this tablet.","<b>Parent approvals</b> arrive by email. Open each one on this tablet and tap <b>Save to records</b>."],
+    btns:[{t:"← Back to start",cls:"q",to:"start"}]}
+};
+const FAQ_LIST=[["q_where","Where will it appear?"],["q_paid","Do I get paid?"],["q_long","How long is it used?"],["q_details","My details?"],["q_change","Can I change my mind?"],["q_sure","Will I definitely be in it?"],["q_see","Can I see the ad first?"],["q_do","What do I have to do?"],["q_kid","Can my kids be in it?"]];
+let sHist=[];
+function showNode(id, push=true){
+  if(push && sHist[sHist.length-1]!==id) sHist.push(id);
+  const n=SCRIPT[id]; let h=`<span class="tag">${n.tag}</span><h2>${n.title}</h2>`;
+  if(n.say) h+=`<div class="saylbl">Say</div>`+n.say.map(x=>`<p class="say">“${esc(x)}”</p>`).join("");
+  if(n.do) h+=`<ul class="dolist">${n.do.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  if(n.warn) h+=`<div class="warn">${n.warn}</div>`;
+  if(n.faq) h+=`<div class="qgrid">${FAQ_LIST.map(([k,t])=>`<button class="btn" data-to="${k}">${t}</button>`).join("")}</div>
+     <div class="choices"><button class="btn yes" data-to="age">No more questions, they're in 👍</button><button class="btn no" data-to="no">They said no</button></div>`;
+  if(n.btns) h+=`<div class="choices">${n.btns.map(b=>`<button class="btn ${b.cls}" ${b.to?`data-to="${b.to}"`:""} ${b.act?`data-act="${b.act}"`:""}>${b.t}</button>`).join("")}</div>`;
+  const c=$("#sCard"); c.innerHTML=h; c.style.animation="none"; c.offsetHeight; c.style.animation="";
+  c.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>showNode(b.dataset.to));
+  c.querySelectorAll('[data-act="form"]').forEach(b=>b.onclick=closeScript);
+  $("#sBack").style.display=sHist.length>1?"":"none";
+  window.scrollTo(0,0); $("#brief").scrollTo(0,0);
+}
+function openScript(){ sHist=[]; showNode("start"); $("#brief").classList.add("on"); }
+function closeScript(){ $("#brief").classList.remove("on"); reset(); }
+$("#sBack").onclick=()=>{ if(sHist.length>1){ sHist.pop(); showNode(sHist[sHist.length-1],false); } };
+$("#sHome").onclick=()=>{ sHist=[]; showNode("start"); };
+$("#sSkip").onclick=closeScript;
+$("#openScript").onclick=openScript;
 
 function download(name,text,type){
   const a=document.createElement("a");
@@ -797,7 +846,7 @@ async function route(){
     if(h.startsWith("#p=")) return startParent(await dec(h.slice(3)));
     if(h.startsWith("#a=")) return startApproval(await dec(h.slice(3)));
   }catch(e){ alert("Sorry, this link looks incomplete. Please open it again from the email."); return; }
-  if(!h) $("#brief").classList.add("on");   // staff briefing when the app is first opened
+  if(!h) openScript();   // staff script when the app is first opened
 }
 window.addEventListener("hashchange",route);
 route();
