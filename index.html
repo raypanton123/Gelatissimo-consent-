@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Gelatissimo – Ad Appearance Consent</title>
+<style>
+  :root{
+    --cream:#fff8f1; --ink:#2b1d1a; --muted:#7a6660; --pink:#e8457a; --pink-d:#c62f63;
+    --pist:#9cc47a; --pist-d:#5f8f3e; --line:#ecdcd2; --card:#ffffff; --err:#c0392b;
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--cream);color:var(--ink);
+    font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:620px;margin:0 auto;padding:20px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .brand{font-weight:800;letter-spacing:.5px;font-size:20px;user-select:none}
+  .brand span{color:var(--pink)}
+  .dots{display:flex;gap:6px}
+  .dots i{width:28px;height:6px;border-radius:3px;background:var(--line);transition:.3s}
+  .dots i.on{background:var(--pink)}
+  .card{background:var(--card);border-radius:var(--r);padding:26px 24px;box-shadow:0 6px 24px rgba(80,30,20,.07);flex:1;display:flex;flex-direction:column}
+  h1{font-size:30px;line-height:1.15;margin:0 0 10px}
+  h2{font-size:24px;margin:0 0 6px}
+  p.lead{color:var(--muted);margin:0 0 20px}
+  .scoop{font-size:64px;text-align:center;margin:6px 0 4px}
+  ul.plain{padding:0;margin:0 0 18px;list-style:none}
+  ul.plain li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--line)}
+  ul.plain li:last-child{border-bottom:0}
+  ul.plain li:before{content:"✓";position:absolute;left:4px;top:9px;color:var(--pist-d);font-weight:800}
+  label.f{display:block;font-weight:600;margin:16px 0 6px;font-size:16px}
+  label.f small{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=email],input[type=tel]{width:100%;font-size:20px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:#fffdfb;outline:none}
+  input:focus{border-color:var(--pink)}
+  input.bad{border-color:var(--err)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{border:2px solid var(--line);border-radius:14px;padding:16px;text-align:center;font-weight:700;cursor:pointer;background:#fffdfb;user-select:none;font-size:18px}
+  .opt.sel{border-color:var(--pink);background:#fff0f5;color:var(--pink-d)}
+  .toggles .t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+  .toggles .t:last-child{border-bottom:0}
+  .sw{width:54px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none;transition:.2s}
+  .sw:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+  .t.on .sw{background:var(--pist)}
+  .t.on .sw:after{left:25px}
+  .t small{display:block;color:var(--muted);font-size:14px}
+  .sigbox{position:relative;border:2px dashed var(--line);border-radius:14px;background:#fffdfb;height:200px;touch-action:none}
+  .sigbox canvas{width:100%;height:100%;display:block;border-radius:12px}
+  .sigbox .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbb7ad;pointer-events:none;font-size:20px}
+  .sigbox .line{position:absolute;left:24px;right:24px;bottom:44px;border-bottom:1px solid #e3d2c8;pointer-events:none}
+  .linkbtn{background:none;border:0;color:var(--pink-d);font-size:15px;font-weight:600;padding:6px 0;cursor:pointer}
+  .agree{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#f7f2ec;margin-top:16px;cursor:pointer;user-select:none;font-size:16px}
+  .box{width:28px;height:28px;border-radius:8px;border:2px solid #cdb9ae;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;font-weight:900;color:#fff}
+  .agree.on .box{background:var(--pist-d);border-color:var(--pist-d)}
+  .terms{font-size:14px;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .3s}
+  .terms.open{max-height:600px;margin-top:8px}
+  .photo{display:flex;align-items:center;gap:14px}
+  .photo .thumb{width:72px;height:72px;border-radius:50%;background:#f3e9e2 center/cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;cursor:pointer;margin-top:22px;background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-d)}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pink-d)}
+  .btn.ghost{background:transparent;color:var(--muted);box-shadow:none;font-weight:600;font-size:17px;margin-top:8px;padding:12px}
+  .btn.green{background:var(--pist-d);box-shadow:0 4px 0 #456d2b}
+  .btn[disabled]{opacity:.45}
+  .spacer{flex:1}
+  .err{color:var(--err);font-size:15px;min-height:20px;margin-top:8px}
+  .step{display:none;flex-direction:column;flex:1}
+  .step.on{display:flex;animation:in .3s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .done{text-align:center;justify-content:center}
+  .done .big{font-size:84px}
+  .foot{font-size:12px;color:#b9a69c;text-align:center;margin-top:14px}
+  /* staff */
+  #staff{position:fixed;inset:0;background:var(--cream);overflow:auto;display:none;z-index:10}
+  #staff.on{display:block}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row .btn{width:auto;flex:1;margin-top:10px;font-size:16px;padding:14px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden;margin-top:16px}
+  th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{background:#f7f2ec;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  td img.s{height:40px;max-width:120px}
+  td img.p{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#eef6e7;color:var(--pist-d);margin:1px}
+  .pill.no{background:#fbeaea;color:var(--err)}
+  @media print{
+    #staff .row,#staff .noprint{display:none!important}
+    #app{display:none}
+    #staff{position:static;display:block}
+  }
+</style>
+</head>
+<body>
+<div id="app" class="wrap">
+  <header>
+    <div class="brand" id="brandTap">GELATISSIMO <span>●</span></div>
+    <div class="dots"><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="card">
+    <!-- STEP 0: welcome -->
+    <section class="step on" data-step="0">
+      <div class="scoop">🍨</div>
+      <h1>Hi! Can we feature you in our ad?</h1>
+      <p class="lead" id="introText">We're filming today and you might appear in the final cut. It takes about 30 seconds to say yes.</p>
+      <ul class="plain">
+        <li>Free, no catch. You can say no at any time</li>
+        <li>Only used to promote Gelatissimo</li>
+        <li>Your contact details stay private</li>
+      </ul>
+      <div class="spacer"></div>
+      <button class="btn" data-go="1">Let's go →</button>
+    </section>
+
+    <!-- STEP 1: details -->
+    <section class="step" data-step="1">
+      <h2>Who are you?</h2>
+      <p class="lead">Just the basics.</p>
+
+      <label class="f" for="name">Full name</label>
+      <input id="name" type="text" autocomplete="name" autocapitalize="words" placeholder="e.g. Alex Rossi">
+
+      <label class="f" for="contact">Email or mobile <small>(we'll only contact you about this ad)</small></label>
+      <input id="contact" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com or 04xx xxx xxx">
+
+      <label class="f">Are you 18 or older?</label>
+      <div class="seg" id="adultSeg">
+        <div class="opt" data-v="yes">Yes</div>
+        <div class="opt" data-v="no">No</div>
+      </div>
+
+      <div id="guardianWrap" style="display:none">
+        <label class="f" for="guardian">Parent or guardian's full name <small>(they'll sign on the next screen)</small></label>
+        <input id="guardian" type="text" autocapitalize="words" placeholder="Parent / guardian name">
+      </div>
+
+      <label class="f">Photo for matching <small>(optional, helps us find you in the footage)</small></label>
+      <div class="photo">
+        <div class="thumb" id="thumb">📷</div>
+        <label class="linkbtn" style="font-size:17px">
+          <span id="photoLbl">Take a quick selfie</span>
+          <input id="photoIn" type="file" accept="image/*" capture="user" hidden>
+        </label>
+      </div>
+
+      <div class="err" id="err1"></div>
+      <div class="spacer"></div>
+      <button class="btn" id="next1">Next →</button>
+      <button class="btn ghost" data-go="0">← Back</button>
+    </section>
+
+    <!-- STEP 2: permissions + sign -->
+    <section class="step" data-step="2">
+      <h2>Where can we use it?</h2>
+      <p class="lead">All on by default. Switch off anything you'd rather not.</p>
+
+      <div class="toggles" id="toggles"></div>
+
+      <label class="f" id="sigLabel">Sign with your finger</label>
+      <div class="sigbox" id="sigbox">
+        <canvas id="sig"></canvas>
+        <div class="line"></div>
+        <div class="hint" id="sigHint">✍️ Sign here</div>
+      </div>
+      <button class="linkbtn" id="clearSig">Clear signature</button>
+
+      <div class="agree" id="agree">
+        <div class="box">✓</div>
+        <div>
+          <span id="agreeText">I agree to appear in Gelatissimo's advertising as selected above.</span>
+          <button class="linkbtn" id="termsToggle" style="display:block">Read the full terms</button>
+          <div class="terms" id="terms"></div>
+        </div>
+      </div>
+
+      <div class="err" id="err2"></div>
+      <button class="btn green" id="submit">Done, I'm in! 🍦</button>
+      <button class="btn ghost" data-go="1">← Back</button>
+    </section>
+
+    <!-- STEP 3: done -->
+    <section class="step done" data-step="3">
+      <div class="big">🎉</div>
+      <h1>Thank you, <span id="thanksName"></span>!</h1>
+      <p class="lead">You're all set. Enjoy your gelato and keep an eye out for yourself in our ad.</p>
+      <button class="btn" id="nextPerson">Next person</button>
+      <p class="foot" id="resetNote">Resetting in <b id="countdown">10</b>s</p>
+    </section>
+  </div>
+  <p class="foot">Staff: tap the logo 5 times</p>
+</div>
+
+<!-- STAFF PANEL -->
+<div id="staff">
+  <div class="wrap" style="max-width:1000px">
+    <header>
+      <div class="brand">Consent records <span>●</span></div>
+      <button class="btn ghost noprint" style="width:auto;margin:0" id="closeStaff">Close ✕</button>
+    </header>
+    <div class="noprint" style="color:var(--muted);font-size:15px" id="staffSummary"></div>
+    <div class="row">
+      <button class="btn" id="exportCsv">Download spreadsheet (CSV)</button>
+      <button class="btn green" id="exportJson">Download full backup (with signatures)</button>
+      <button class="btn ghost" style="border:2px solid var(--line)" id="printBtn">Print / Save as PDF</button>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>When</th><th>Name</th><th>Contact</th><th>18+</th><th>Guardian</th><th>Allowed uses</th><th>Photo</th><th>Signature</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="row noprint" style="margin-top:30px">
+      <button class="btn ghost" style="color:var(--err)" id="wipe">Delete all records from this device</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ EDIT THESE FOR YOUR SHOOT ============ */
+const CONFIG = {
+  campaign: "Gelatissimo Summer Campaign",
+  staffPin: "1234",               // change before the shoot!
+  autoResetSeconds: 10,
+  uses: [
+    {id:"tv",     label:"TV & online video ads",          hint:"Commercials, YouTube, streaming"},
+    {id:"social", label:"Social media",                   hint:"Instagram, TikTok, Facebook"},
+    {id:"print",  label:"Posters, menus & in-store",      hint:"Printed and digital signage"},
+    {id:"web",    label:"Website & email",                hint:"Gelatissimo website and newsletters"},
+  ],
+  terms: `By signing, I grant Gelatissimo and its agencies permission to film, photograph and record me
+  and to use my image, likeness and voice ("the Footage") in the advertising channels I have selected,
+  worldwide, without payment, for up to 3 years from today. I understand the Footage may be edited.
+  I am not entitled to inspect or approve the final ads. My contact details will only be used to contact
+  me about this campaign and will not be shared or published. I can withdraw consent for future uses by
+  contacting Gelatissimo, though material already published or printed may not be recalled.
+  If I am under 18, my parent or guardian signs on my behalf.`
+};
+/* =================================================== */
+
+const KEY = "gelatissimo_consents_v1";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const state = { adult:null, photo:null, uses:{}, agreed:false, signed:false };
+
+// ---------- setup ----------
+$("#terms").textContent = CONFIG.terms.replace(/\s+/g," ");
+const tg = $("#toggles");
+CONFIG.uses.forEach(u=>{
+  state.uses[u.id]=true;
+  const d=document.createElement("div");
+  d.className="t on"; d.dataset.id=u.id;
+  d.innerHTML=`<div><b>${u.label}</b><small>${u.hint}</small></div><div class="sw"></div>`;
+  d.onclick=()=>{state.uses[u.id]=!state.uses[u.id];d.classList.toggle("on",state.uses[u.id]);};
+  tg.appendChild(d);
+});
+
+// ---------- navigation ----------
+function go(n){
+  $$(".step").forEach(s=>s.classList.toggle("on",+s.dataset.step===n));
+  $$(".dots i").forEach((d,i)=>d.classList.toggle("on",i<=Math.min(n,2)));
+  window.scrollTo(0,0);
+  if(n===2) setTimeout(sizeCanvas,30);
+}
+$$("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+go(0);
+
+// ---------- step 1 ----------
+$$("#adultSeg .opt").forEach(o=>o.onclick=()=>{
+  $$("#adultSeg .opt").forEach(x=>x.classList.remove("sel"));
+  o.classList.add("sel"); state.adult=o.dataset.v==="yes";
+  $("#guardianWrap").style.display=state.adult?"none":"block";
+});
+$("#photoIn").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const img=new Image(); const url=URL.createObjectURL(f);
+  img.onload=()=>{
+    const s=320, c=document.createElement("canvas"); c.width=c.height=s;
+    const m=Math.min(img.width,img.height);
+    c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);
+    state.photo=c.toDataURL("image/jpeg",.75);
+    $("#thumb").style.backgroundImage=`url(${state.photo})`; $("#thumb").textContent="";
+    $("#photoLbl").textContent="Retake photo"; URL.revokeObjectURL(url);
+  };
+  img.src=url;
+};
+function validContact(v){
+  v=v.trim();
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return true;
+  return v.replace(/[^\d]/g,"").length>=8;
+}
+$("#next1").onclick=()=>{
+  const name=$("#name"), contact=$("#contact"), g=$("#guardian");
+  [name,contact,g].forEach(i=>i.classList.remove("bad"));
+  let msg="";
+  if(name.value.trim().length<2){name.classList.add("bad");msg="Please add your name.";}
+  else if(!validContact(contact.value)){contact.classList.add("bad");msg="Please add an email or mobile number.";}
+  else if(state.adult===null){msg="Please tell us if you're 18 or older.";}
+  else if(state.adult===false && g.value.trim().length<2){g.classList.add("bad");msg="A parent or guardian needs to give permission.";}
+  $("#err1").textContent=msg;
+  if(msg) return;
+  const minor=!state.adult;
+  $("#sigLabel").textContent = minor ? `${g.value.trim()}, please sign with your finger` : "Sign with your finger";
+  $("#agreeText").textContent = minor
+    ? `I am the parent/guardian of ${name.value.trim()} and agree to them appearing in Gelatissimo's advertising as selected above.`
+    : "I agree to appear in Gelatissimo's advertising as selected above.";
+  go(2);
+};
+
+// ---------- signature pad ----------
+const cv=$("#sig"), ctx=cv.getContext("2d");
+let drawing=false, last=null;
+function sizeCanvas(){
+  const r=cv.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  if(cv.width===Math.round(r.width*dpr)) return;
+  const prev=state.signed?cv.toDataURL():null;
+  cv.width=r.width*dpr; cv.height=r.height*dpr;
+  ctx.scale(dpr,dpr); ctx.lineCap="round"; ctx.lineJoin="round"; ctx.lineWidth=2.6; ctx.strokeStyle="#2b1d1a";
+  if(prev){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height);i.src=prev;}
+}
+window.addEventListener("resize",()=>{ if($('[data-step="2"]').classList.contains("on")) sizeCanvas(); });
+function pt(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+cv.addEventListener("pointerdown",e=>{drawing=true;last=pt(e);cv.setPointerCapture(e.pointerId);
+  ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle="#2b1d1a";ctx.fill();});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;const p=pt(e);
+  ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
+  if(!state.signed){state.signed=true;$("#sigHint").style.display="none";}});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
+function clearSig(){ctx.clearRect(0,0,cv.width,cv.height);state.signed=false;$("#sigHint").style.display="flex";}
+$("#clearSig").onclick=clearSig;
+
+// ---------- agree + submit ----------
+$("#agree").onclick=e=>{ if(e.target.closest("#termsToggle")) return;
+  state.agreed=!state.agreed; $("#agree").classList.toggle("on",state.agreed); };
+$("#termsToggle").onclick=e=>{e.stopPropagation();const t=$("#terms");t.classList.toggle("open");
+  e.target.textContent=t.classList.contains("open")?"Hide terms":"Read the full terms";};
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}}
+function save(list){localStorage.setItem(KEY,JSON.stringify(list));}
+
+$("#submit").onclick=()=>{
+  let msg="";
+  if(!Object.values(state.uses).some(Boolean)) msg="Switch on at least one place we can use it, or tap Back if you'd rather not take part.";
+  else if(!state.signed) msg="Please sign in the box above.";
+  else if(!state.agreed) msg="Please tick the box to agree.";
+  $("#err2").textContent=msg; if(msg) return;
+
+  const rec={
+    id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    campaign: CONFIG.campaign,
+    signedAt: new Date().toISOString(),
+    name: $("#name").value.trim(),
+    contact: $("#contact").value.trim(),
+    adult: state.adult,
+    guardian: state.adult?"":$("#guardian").value.trim(),
+    uses: CONFIG.uses.filter(u=>state.uses[u.id]).map(u=>u.label),
+    declined: CONFIG.uses.filter(u=>!state.uses[u.id]).map(u=>u.label),
+    terms: $("#terms").textContent,
+    photo: state.photo,
+    signature: cv.toDataURL("image/png"),
+    device: navigator.userAgent
+  };
+  try{ const list=load(); list.push(rec); save(list); }
+  catch(err){ $("#err2").textContent="Couldn't save. Device storage may be full; ask staff to export & clear records."; return; }
+
+  $("#thanksName").textContent=rec.name.split(" ")[0];
+  go(3); startCountdown();
+};
+
+// ---------- reset ----------
+let timer=null;
+function startCountdown(){
+  let n=CONFIG.autoResetSeconds; $("#countdown").textContent=n;
+  clearInterval(timer);
+  timer=setInterval(()=>{n--; $("#countdown").textContent=n; if(n<=0) reset();},1000);
+}
+function reset(){
+  clearInterval(timer);
+  ["#name","#contact","#guardian"].forEach(s=>{$(s).value="";$(s).classList.remove("bad")});
+  $$("#adultSeg .opt").forEach(x=>x.classList.remove("sel"));
+  $("#guardianWrap").style.display="none";
+  state.adult=null; state.photo=null; state.agreed=false;
+  $("#thumb").style.backgroundImage=""; $("#thumb").textContent="📷"; $("#photoLbl").textContent="Take a quick selfie"; $("#photoIn").value="";
+  $$("#toggles .t").forEach(t=>{state.uses[t.dataset.id]=true;t.classList.add("on")});
+  $("#agree").classList.remove("on"); $("#terms").classList.remove("open"); $("#termsToggle").textContent="Read the full terms";
+  $("#err1").textContent=""; $("#err2").textContent="";
+  clearSig(); go(0);
+}
+$("#nextPerson").onclick=reset;
+
+// ---------- staff panel ----------
+let taps=0, tapT=null;
+$("#brandTap").onclick=()=>{
+  taps++; clearTimeout(tapT); tapT=setTimeout(()=>taps=0,1500);
+  if(taps>=5){ taps=0;
+    const p=prompt("Staff PIN");
+    if(p===CONFIG.staffPin) openStaff(); else if(p!==null) alert("Wrong PIN");
+  }
+};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function openStaff(){
+  const list=load();
+  $("#staffSummary").textContent=`${list.length} consent${list.length===1?"":"s"} saved on this device · ${CONFIG.campaign}`;
+  $("#rows").innerHTML = list.length ? list.map((r,i)=>`<tr>
+    <td>${i+1}</td>
+    <td>${new Date(r.signedAt).toLocaleString()}</td>
+    <td><b>${esc(r.name)}</b></td>
+    <td>${esc(r.contact)}</td>
+    <td>${r.adult?"Yes":"No"}</td>
+    <td>${esc(r.guardian)}</td>
+    <td>${r.uses.map(u=>`<span class="pill">${esc(u)}</span>`).join("")}${(r.declined||[]).map(u=>`<span class="pill no">✕ ${esc(u)}</span>`).join("")}</td>
+    <td>${r.photo?`<img class="p" src="${r.photo}">`:"–"}</td>
+    <td><img class="s" src="${r.signature}"></td></tr>`).join("")
+    : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px">No consents yet</td></tr>`;
+  $("#staff").classList.add("on");
+}
+$("#closeStaff").onclick=()=>$("#staff").classList.remove("on");
+$("#printBtn").onclick=()=>window.print();
+
+function download(name,text,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type}));
+  a.download=name; document.body.appendChild(a); a.click(); a.remove();
+}
+const stamp=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
+$("#exportCsv").onclick=()=>{
+  const list=load();
+  const cols=["id","signedAt","name","contact","adult","guardian","uses","declined","hasPhoto","campaign"];
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const lines=[cols.join(",")].concat(list.map(r=>[r.id,r.signedAt,r.name,r.contact,r.adult?"yes":"no",r.guardian,
+    r.uses.join("; "),(r.declined||[]).join("; "),r.photo?"yes":"no",r.campaign].map(q).join(",")));
+  download(`gelatissimo-consents-${stamp()}.csv`,"﻿"+lines.join("\n"),"text/csv");
+};
+$("#exportJson").onclick=()=>download(`gelatissimo-consents-${stamp()}.json`,JSON.stringify(load(),null,2),"application/json");
+$("#wipe").onclick=()=>{
+  if(!load().length) return;
+  if(prompt('This permanently deletes every record on this device. Download a backup first!\n\nType DELETE to confirm.')==="DELETE"){
+    localStorage.removeItem(KEY); openStaff();
+  }
+};
+</script>
+</body>
+</html>
